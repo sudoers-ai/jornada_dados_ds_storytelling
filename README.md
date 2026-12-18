@@ -126,6 +126,7 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 **Do dado à informação**
 
 - [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
 <!-- videos:fim aprofundar -->
 
 ## Mais
