@@ -43,6 +43,8 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       PORTA_JUPYTER: ${PORTA_JUPYTER:-9821}
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9821}:8888"
