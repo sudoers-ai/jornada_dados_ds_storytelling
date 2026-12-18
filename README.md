@@ -122,6 +122,10 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 - [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
 - [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
 - [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+
+**Do dado à informação**
+
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
 <!-- videos:fim aprofundar -->
 
 ## Mais

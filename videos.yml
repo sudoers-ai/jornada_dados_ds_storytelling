@@ -4,6 +4,7 @@
 # Gere/confira com: python3 gerar_videos.py [--conferir]
 canal: "@TalkSudoers"
 catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
 curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
@@ -29,6 +30,7 @@ etapas:
     - BgMohyMNDxo
     - pW93kToeiUE
   04_a_incerteza:
+    - HFWOvWpJG7I
     - OQwU-hSo3kw
     - j1DBGjyPVZ4
   05_a_ia_escreveu:
@@ -44,6 +46,10 @@ etapas:
 # Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
 chamados:
   j1:
+    - ewjuzvpufPY
+  j2:
+    - ewjuzvpufPY
+  j3:
     - ewjuzvpufPY
 
 # Cortes de apoio, agrupados por tema.
@@ -66,3 +72,8 @@ aprofundar:
     - RhfRHeSh-7Q
     - gAdAnDHBcaA
     - vr0Ku2Bzgqg
+
+# Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_aprofundar:
+  Do dado à informação:
+    - 393c8cb8298d

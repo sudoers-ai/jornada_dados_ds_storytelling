@@ -16,3 +16,11 @@
 3. Corrija o `chamados/j3.py`, rode de novo e confira: `make conferir c=j3`
 
 Não mexa nos pedidos: o que some são meses no gráfico, não vendas.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY) — corte rápido
+<!-- videos:fim -->

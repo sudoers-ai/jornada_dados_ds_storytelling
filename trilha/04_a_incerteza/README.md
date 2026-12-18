@@ -15,6 +15,7 @@ Um número sozinho esconde o risco. "Ticket médio R$ 520" soa certo; "R$ 520, e
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Análise Estatística  Reduzindo Ignorância, Revelando o Futuro](https://www.youtube.com/shorts/HFWOvWpJG7I) — corte rápido
 - [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
 - [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
 <!-- videos:fim -->
