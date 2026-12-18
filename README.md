@@ -1,0 +1,91 @@
+# Liga Sudoers — Storytelling com Dados & Analytics Executivo
+
+> MBA em Data Science, Advanced Analytics & Applied AI · Módulo 4
+> Ambiente 100% Docker. Você não instala Python, pandas nem nada na sua máquina.
+
+**A análise estava certa, a reunião durou dez minutos e a diretoria decidiu o contrário.**
+
+Nesta disciplina você aprende a transformar uma análise correta em uma decisão:
+o gráfico que não engana, a mensagem que aponta para um número, o painel de uma
+decisão só, a incerteza dita em voz alta, a revisão do que a IA escreveu e, no
+fim, cinco minutos para a diretoria.
+
+Você trabalha com os **dados de vendas da Liga Sudoers** (os mesmos que
+alimentam os painéis), já carregados no banco.
+
+## A regra do storytelling, desde o começo
+
+Parte do trabalho é julgamento. Então dividimos a prova em duas:
+
+- **Os números** — os cálculos, os totais, os eixos, as faixas — são conferidos
+  aqui, no `make conferir`.
+- **A apresentação** — a narrativa e a escolha do gráfico — vai para o **Cogno**,
+  que pede ao **professor** a validação manual. O `make conferir` **não** julga a
+  narrativa, e não promete julgar.
+
+## Como começar
+
+1. **Windows?** Prepare o WSL2 primeiro: [docs/windows.md](docs/windows.md). No Linux e no Mac, siga direto.
+2. Confira o terreno:
+   ```bash
+   make verificar
+   ```
+3. Suba o ambiente (na primeira vez ele baixa as imagens e carrega os dados):
+   ```bash
+   make subir
+   ```
+4. Abra o JupyterLab em **http://localhost:9821** (o notebook `00_comece_aqui` mostra como consultar os dados).
+5. Siga a trilha, etapa por etapa. A qualquer momento:
+   ```bash
+   make status          # onde eu parei?
+   make conferir e=1    # fiz certo? (os números da etapa 1)
+   ```
+
+## A trilha (6 etapas)
+
+| Etapa | O que você constrói | Confere |
+|---|---|---|
+| [1 — O gráfico certo](trilha/01_o_grafico_certo/README.md) | cinco gráficos ruins apontados e refeitos | `make conferir e=1` |
+| [2 — A mensagem](trilha/02_a_mensagem/README.md) | a conclusão no título, com a evidência | `make conferir e=2` |
+| [3 — O dashboard que decide](trilha/03_o_dashboard_que_decide/README.md) | o painel de uma decisão só | `make conferir e=3` |
+| [4 — A incerteza](trilha/04_a_incerteza/README.md) | toda estimativa com a sua faixa | `make conferir e=4` |
+| [5 — A IA escreveu](trilha/05_a_ia_escreveu/README.md) | a revisão de um texto feito com IA | `make conferir e=5` |
+| [6 — A apresentação](trilha/06_a_apresentacao/README.md) | cinco minutos para a diretoria | `make conferir e=6` + Cogno → professor |
+
+Cada etapa tem uma seção **Sua vez**: você grava a sua resposta em
+`respostas/etapaN.py`, e só você a preenche. Travou num número?
+`make gabarito e=N` faz a conta por você (a narrativa continua sua).
+
+Use o [checklist do aluno](docs/checklist.md) para não se perder.
+
+## Os chamados do dia a dia
+
+Terminada a trilha, você vira analista da Liga e recebe chamados: alguém relata
+um problema, sem dizer a causa.
+
+```bash
+make cenarios          # a lista dos chamados
+make cenario c=j1      # abre um chamado
+make dica c=j1         # travou? uma dica
+make conferir c=j1     # resolvi?
+```
+
+São 3 Júnior, 3 Pleno e 3 Sênior. Também aqui a conferência confere os números;
+o que é apresentação vai para o Cogno e o professor.
+
+> As moedas da Liga, os prazos e as dicas que custam ficam no app da Jornada.
+> O repositório não sabe de moedas: ele só confere o trabalho. As moedas são do
+> jogo, não valem dinheiro e não mudam a nota.
+
+## Autocontido e igual em qualquer máquina
+
+Este repositório **não depende de nenhum outro no ar**. Os dados vêm de um
+arquivo versionado (`carga/dados/pedidos.csv`), com semente fixa e versões fixas:
+as contas dão o mesmo resultado em qualquer computador. As portas (9820 e 9821)
+só ficam visíveis na sua máquina.
+
+## Mais
+
+- [Os comandos (`make`)](docs/comandos.md)
+- [Perguntas frequentes](docs/faq.md)
+- [Preparando o Windows](docs/windows.md)

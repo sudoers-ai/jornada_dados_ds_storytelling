@@ -1,0 +1,103 @@
+# -*- coding: utf-8 -*-
+"""
+Confere se a documentacao diz a MESMA coisa que o repositorio. Roda sem Docker:
+
+    make testar-docs   (ou: python3 tests/conferir_docs.py)
+
+  1. todo link relativo e ancora interna citados nos .md existem;
+  2. todo 'make <alvo>' citado existe no Makefile, e todo e=N e uma etapa (0 a 6);
+  3. todo arquivo 'pasta/arquivo.ext' citado em codigo no texto existe;
+  4. cada chamado em cenarios/ tem os arquivos que o motor espera.
+Links http(s) e mailto nao sao abertos (so citados).
+"""
+import os
+import re
+import sys
+from urllib.parse import unquote
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V, R, F = "\033[92m", "\033[91m", "\033[0m"
+BT = chr(96)
+FENCE = BT * 3
+erros, n_links, n_make = [], 0, 0
+IGNORAR = {".git", "saida", "chamados", ".ipynb_checkpoints", "__pycache__"}
+
+
+def ler(c):
+    with open(os.path.join(RAIZ, c), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def arquivos(ext):
+    for raiz, pastas, nomes in os.walk(RAIZ):
+        pastas[:] = [p for p in pastas if p not in IGNORAR]
+        for n in sorted(nomes):
+            if n.endswith(ext):
+                yield os.path.relpath(os.path.join(raiz, n), RAIZ)
+
+
+def ancora(titulo):
+    t = re.sub(r"[*]", "", titulo.strip().lower()).replace(BT, "")
+    return re.sub(r"[^\w\- ]", "", t).replace(" ", "-")
+
+
+def ancoras(md):
+    return {ancora(t) for t in re.findall(r"^#+ (.*)$", ler(md), re.M)}
+
+
+alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+etapas = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha")) if re.match(r"\d\d_", d))
+PREFIXOS = "liga|carga|scripts|docs|trilha|tests|cenarios|respostas|ia|apresentacao|gerador|ferramentas"
+RE_MAKE = re.compile(r"\bmake ([a-z][a-z0-9_-]*)([^\n|" + BT + r"]*)")
+RE_ARQ = re.compile(BT + r"((?:" + PREFIXOS + r")/[\w./-]+\.\w+)" + BT)
+
+for arq in arquivos(".md"):
+    texto = ler(arq)
+    sem_codigo = re.sub(FENCE + r".*?" + FENCE, "", texto, flags=re.S)
+    for alvo in re.findall(r"\]\(([^)\s]+)", sem_codigo):
+        if re.match(r"(https?|mailto):", alvo):
+            continue
+        n_links += 1
+        caminho, _, anc = unquote(alvo).partition("#")
+        destino = os.path.normpath(os.path.join(os.path.dirname(arq), caminho)) if caminho else arq
+        if not os.path.exists(os.path.join(RAIZ, destino)):
+            erros.append("%s: link quebrado -> %s" % (arq, alvo))
+        elif anc and destino.endswith(".md") and anc not in ancoras(destino):
+            erros.append("%s: ancora inexistente -> %s" % (arq, alvo))
+    for alvo, resto in RE_MAKE.findall(texto):
+        if alvo in ("command", "git"):
+            continue
+        n_make += 1
+        if alvo not in alvos:
+            erros.append("%s: make %s nao existe no Makefile" % (arq, alvo))
+        for e in re.findall(r"\be=(\w+)", resto):
+            if e == "N":          # placeholder generico ("make conferir e=N")
+                continue
+            if not (e.isdigit() and 0 <= int(e) <= len(etapas)):
+                erros.append("%s: etapa e=%s nao existe (a trilha vai de 0 a %d)" % (arq, e, len(etapas)))
+    for c in RE_ARQ.findall(texto):
+        if "etapaN" in c:        # placeholder generico (respostas/etapaN.py)
+            continue
+        if not os.path.exists(os.path.join(RAIZ, c)):
+            erros.append("%s: arquivo citado nao existe -> %s" % (arq, c))
+
+ORDEM = ["j1", "j2", "j3", "p1", "p2", "p3", "s1", "s2", "s3"]
+n_cen = 0
+for c in ORDEM:
+    base = os.path.join(RAIZ, "cenarios", c)
+    if not os.path.isdir(base):
+        continue
+    n_cen += 1
+    for arq in ("chamado.md", "dica1.md", "dica2.md", "dica3.md", "cenario.py"):
+        if not os.path.isfile(os.path.join(base, arq)):
+            erros.append("cenarios/%s: falta %s" % (c, arq))
+    t = ler(os.path.join("cenarios", c, "chamado.md"))
+    if not t.startswith("# ") or not re.search(r"^\*\*De:\*\*", t, re.M):
+        erros.append("cenarios/%s/chamado.md sem titulo ou sem **De:**" % c)
+
+print("links: %d   comandos make: %d   etapas: %d   chamados: %d" % (n_links, n_make, len(etapas), n_cen))
+for e in erros:
+    print("%s❌%s %s" % (R, F, e))
+if erros:
+    sys.exit(1)
+print("%s✅ Documentação consistente com o repositório.%s" % (V, F))

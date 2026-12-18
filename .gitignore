@@ -1,0 +1,11 @@
+.env
+.env.teste
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+saida/
+
+# chamados do dia a dia: o estado e os arquivos do aluno
+.cenarios.json
+chamados/

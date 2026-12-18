@@ -1,0 +1,53 @@
+# 4️⃣ A incerteza
+
+> ⬅️ Anterior: [O dashboard que decide](../03_o_dashboard_que_decide/README.md) · Etapa 4 de 6
+
+| | |
+|---|---|
+| **Você constrói** | o que se sabe e o que não se sabe: toda estimativa com a sua faixa |
+| **A prova** | `make conferir e=4` (os números) + a apresentação, que o Cogno leva ao professor |
+| **A resposta** | `respostas/etapa4.py` |
+
+## 🎯 Por que esta etapa existe
+
+Um número sozinho esconde o risco. "Ticket médio R$ 520" soa certo; "R$ 520, entre R$ 480 e R$ 560" conta a verdade. E com menos dados a faixa é mais larga.
+
+## 📺 Antes de começar (apoio, opcional)
+
+O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
+
+- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
+
+## ▶️ Passo a passo
+
+1. Calcule o ticket médio **global** (média dos valores) e o intervalo de confiança de 95%: média ± 1,96 × erro padrão, onde o erro padrão é o desvio padrão amostral dividido pela raiz do número de pedidos.
+2. Faça o mesmo para o Sul em 2026. Repare: são menos pedidos, então a faixa fica mais larga.
+3. Registre ponto, inferior e superior de cada um.
+
+> A conferência confere os **números**. A narrativa e a escolha do gráfico vão para o Cogno, que pede ao professor a validação manual.
+
+## ✍️ Sua vez
+
+Preencha as seis estimativas em `respostas/etapa4.py`.
+
+Travou num número? `make gabarito e=4` faz a conta e preenche a resposta (a narrativa continua sua).
+
+## ✅ A prova
+
+```bash
+make conferir e=4
+```
+
+```text
+  ✅ o ticket médio global: a estimativa pontual bate
+  ✅ o ticket médio global: a faixa (IC 95%) bate e contém a estimativa
+  ✅ o ticket médio do Sul em 2026: a estimativa pontual bate
+  ✅ o ticket médio do Sul em 2026: a faixa (IC 95%) bate e contém a estimativa
+
+✅ Etapa 4 conferida.
+```
+
+---
+
+# ➡️ Continue em [trilha/05_a_ia_escreveu/README.md](../05_a_ia_escreveu/README.md)
