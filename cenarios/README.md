@@ -30,16 +30,37 @@ resolve produzindo o número honesto, e não "um gráfico bonito".
 * **A conferência refaz a conta** a partir de `public.pedidos`, e o `dados_intactos()` recusa se
   alguém mexeu nos pedidos (o chamado se resolve na análise, não nos dados).
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
-## Os três do Júnior
+## Os chamados, por nível
 
-| | O chamado | O defeito | Resolvido quando |
-|---|---|---|---|
-| `j1` | "Este gráfico engana" | um piso de 400 mil (eixo truncado, em número) infla a razão entre regiões | a receita e a razão vs a menor região batem |
-| `j2` | "A pizza não fecha 100%" | lista de categorias escrita à mão perde Brindes e divide pelo total errado | as 5 fatias somam 100% e batem com a receita |
-| `j3` | "O eixo do tempo pulou meses" | um `HAVING` corta os meses de receita baixa | os 24 meses do Sul aparecem, com a receita real |
+A causa e a solução de cada chamado **não** ficam aqui nem em nenhum texto público: estão
+no lugar privado. Aqui vai só a lista — o pedido inteiro está em cada `cenarios/<c>/chamado.md`.
+
+### 🟢 Júnior
+
+| | O chamado | Quem pediu |
+|---|---|---|
+| `j1` | "Este gráfico engana" | Marina, do Marketing |
+| `j2` | "A pizza de categorias não fecha 100%" | Rafael, de Produto |
+| `j3` | "O eixo do tempo pulou meses" | Camila, de Operações |
+
+### 🟡 Pleno
+
+| | O chamado | Quem pediu |
+|---|---|---|
+| `p1` | "O painel tem 20 números e nenhuma resposta" | Teresa, diretora de Operações |
+| `p2` | "O total do painel não bate com o financeiro" | Paulo, do Financeiro |
+| `p3` | "A comparação de canais usa períodos diferentes" | Sofia, de Marketing |
+
+### 🔴 Sênior
+
+| | O chamado | Quem pediu |
+|---|---|---|
+| `s1` | "A diretoria não entendeu a incerteza" | Teresa, diretora de Operações |
+| `s2` | "A média esconde a piora de um grupo" | Henrique, do Atendimento |
+| `s3` | "O número mudou entre dois slides" | Lúcia, da Diretoria |
 
 ## Testar
 

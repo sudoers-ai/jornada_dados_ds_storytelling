@@ -1,6 +1,7 @@
 # Liga Sudoers — Storytelling com Dados & Analytics Executivo
+<!-- JORNADA_NOME: pendente -->
 
-> MBA em Data Science, Advanced Analytics & Applied AI · Módulo 4
+> Parte da **Jornada de Dados**.
 > Ambiente 100% Docker. Você não instala Python, pandas nem nada na sua máquina.
 
 **A análise estava certa, a reunião durou dez minutos e a diretoria decidiu o contrário.**
@@ -73,8 +74,8 @@ make conferir c=j1     # resolvi?
 São 3 Júnior, 3 Pleno e 3 Sênior. Também aqui a conferência confere os números;
 o que é apresentação vai para o Cogno e o professor.
 
-> As moedas da Liga, os prazos e as dicas que custam ficam no app da Jornada.
-> O repositório não sabe de moedas: ele só confere o trabalho. As moedas são do
+> Os tokens de conhecimento da Liga, os prazos e as dicas que custam ficam no app da Jornada.
+> O repositório não sabe de tokens: ele só confere o trabalho. Os tokens são do
 > jogo, não valem dinheiro e não mudam a nota.
 
 ## Autocontido e igual em qualquer máquina
