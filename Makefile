@@ -38,7 +38,7 @@ LIGA_DB_NAME       := liga_sudoers
 LIGA_CMD_CONFERIR  := $(DC) exec -T postgres psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM public.pedidos)=2091 AND round((SELECT sum(valor) FROM public.pedidos),2)=1087586.19 THEN 1 ELSE 0 END)"
 include liga.mk
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql conferir progresso gabarito testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios \
         testar-sem-solucao testar-com-solucao restaurar-momento
@@ -147,7 +147,15 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 
 # ------------------------------------------------- provas publicas (sem solucao)
-testar-sem-solucao: subir ## (prova) etapas e chamados reprovam sem nada feito + docs
+# Guarda: a prova publica apaga e refaz o seu trabalho (respostas/, apresentacao/ e chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz respostas/, apresentacao/ e chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova) etapas e chamados reprovam sem nada feito + docs
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
@@ -155,6 +163,7 @@ testar-sem-solucao: subir ## (prova) etapas e chamados reprovam sem nada feito +
 
 testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
