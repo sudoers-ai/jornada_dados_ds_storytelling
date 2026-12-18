@@ -65,7 +65,7 @@ subir: .liga.lock liga-aviso ## sobe o banco e o JupyterLab, e carrega os dados 
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9821}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-9821}"
 	@echo "  Primeira vez? Continue em trilha/01_o_grafico_certo/README.md"
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
@@ -95,7 +95,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 
 # --------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
-	@echo "  http://localhost:${PORTA_JUPYTER:-9821}"
+	@echo "  http://localhost:$${PORTA_JUPYTER:-9821}"
 
 psql:        ## abre o psql nos dados de vendas (saia com \q)
 	@docker exec -it jornada_dados_ds_storytelling_postgres psql -U sudoers -d liga_sudoers
