@@ -16,3 +16,9 @@
 3. Corrija o `chamados/j1.py`, rode de novo e confira: `make conferir c=j1`
 
 Não mexa nos pedidos: eles estão certos. O que engana é o jeito de comparar.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY) — corte rápido
+<!-- videos:fim -->

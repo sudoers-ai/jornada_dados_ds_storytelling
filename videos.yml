@@ -1,0 +1,68 @@
+# videos.yml - videos e cortes do curso de Storytelling com Dados, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa. O corte rapido (quando o
+# canal tem um que case) vem primeiro, depois as aulas. As aulas que ja estavam
+# ligadas a mao foram mantidas. Etapa sem nada que case fica sem secao.
+etapas:
+  01_o_grafico_certo:
+    - ewjuzvpufPY
+    - pW93kToeiUE
+    - abdkaZMI46U
+    - DMOymoucCLc
+    - FJBTYt93YR4
+  02_a_mensagem:
+    - KFOzX4FDQ5M
+    - hjhMhx9cqEM
+    - xxafVAQxHro
+    - TaaVzt0zuqM
+  03_o_dashboard_que_decide:
+    - Ps6pYTzwkXc
+    - ZLtfLNKB3l4
+    - BgMohyMNDxo
+    - pW93kToeiUE
+  04_a_incerteza:
+    - OQwU-hSo3kw
+    - j1DBGjyPVZ4
+  05_a_ia_escreveu:
+    - iVVYSlzRfgQ
+    - fPJu9pHw4P8
+    - kmfpmDpcOuY
+    - V9pl4i03O5w
+  06_a_apresentacao:
+    - BsXxfegCdBA
+    - FThS6l5Q270
+    - lMcTlxLwEkA
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j1:
+    - ewjuzvpufPY
+
+# Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio_intro: "O canal ainda não tem um curso dedicado a storytelling. Estes cortes sobre relatórios, dashboards, visualização e ética são o apoio mais próximo."
+apoio:
+  Relatórios, dashboards e decisão:
+    - Ps6pYTzwkXc
+    - ewjuzvpufPY
+    - KFOzX4FDQ5M
+    - APn3exscQRI
+    - eTZ0a0qvSmQ
+  Ética e IA:
+    - iVVYSlzRfgQ
+
+# Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
+aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) que ajudam a ler os números antes de contá-los."
+aprofundar:
+  Estatística para ler os números:
+    - RhfRHeSh-7Q
+    - gAdAnDHBcaA
+    - vr0Ku2Bzgqg

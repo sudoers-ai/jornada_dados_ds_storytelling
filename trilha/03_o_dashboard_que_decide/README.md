@@ -12,13 +12,14 @@
 
 Um painel com 20 números não ajuda ninguém a decidir. Um bom painel começa por **uma decisão** e mostra só o que ela exige.
 
-## 📺 Antes de começar (apoio, opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
-
-- [Dashboards Operacionais (Data Modeling)](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
-- [Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
-- [Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc) — corte rápido
+- [Data Modeling 04 - Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
+- [Data Modeling 09 - Brincando com as ferramentas de BI](https://www.youtube.com/watch?v=BgMohyMNDxo)
+- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

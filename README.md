@@ -94,6 +94,36 @@ fixa: as contas dão o mesmo resultado em qualquer computador. As portas
 Precisa de cerca de **3 GB de disco** para a imagem e **~2 GB de memória**
 livres para o Docker.
 
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+O canal ainda não tem um curso dedicado a storytelling. Estes cortes sobre relatórios, dashboards, visualização e ética são o apoio mais próximo.
+
+**Relatórios, dashboards e decisão**
+
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc)
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY)
+- [A Verdade sobre Ciência de Dados e Relatórios!](https://www.youtube.com/shorts/KFOzX4FDQ5M)
+- [Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados](https://www.youtube.com/shorts/APn3exscQRI)
+- [Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa](https://www.youtube.com/shorts/eTZ0a0qvSmQ)
+
+**Ética e IA**
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) que ajudam a ler os números antes de contá-los.
+
+**Estatística para ler os números**
+
+- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+<!-- videos:fim aprofundar -->
+
 ## Mais
 
 - [Os comandos (`make`)](docs/comandos.md)
