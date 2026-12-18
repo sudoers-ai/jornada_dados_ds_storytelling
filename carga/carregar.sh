@@ -30,6 +30,12 @@ $DB -f carga/ddl/01_pedidos.sql
 $DB -c "\copy public.pedidos (id_pedido, dt_pedido, regiao, canal, categoria, valor) FROM 'carga/dados/pedidos.csv' WITH (FORMAT csv, HEADER true)"
 $DB -f carga/ddl/02_vendas_mensais.sql
 
+# Registra o momento ao qual a disciplina esta presa (ciclo 2027.1).
+$DB -c "CREATE SCHEMA IF NOT EXISTS liga;
+        DROP TABLE IF EXISTS liga.momento;
+        CREATE TABLE liga.momento (momento text NOT NULL);
+        INSERT INTO liga.momento (momento) VALUES ('v1-padrao-2026-09');"
+
 echo
 $DB -c "SELECT count(*) AS pedidos,
                to_char(sum(valor), 'FM999G999G990D00') AS receita_total,

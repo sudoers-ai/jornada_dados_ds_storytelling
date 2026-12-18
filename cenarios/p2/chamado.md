@@ -1,6 +1,6 @@
 # O total do painel não bate com o financeiro
 
-**De:** Paulo, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > O painel diz que faturamos **muito mais** do que o nosso fechamento. O número
 > está inflado. O script `chamados/p2.py` monta a receita total por região, e a

@@ -1,6 +1,6 @@
 # A pizza de categorias não fecha 100%
 
-**De:** Rafael, de Produto
+**De:** Bruno, de Produto
 
 > Montei uma pizza de participação por categoria, mas quando somei as fatias
 > **deu menos de 100%** e sumiu uma categoria. O script é o `chamados/j2.py`.

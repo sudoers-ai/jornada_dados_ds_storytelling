@@ -26,9 +26,22 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER
 
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# O curso roda nas imagens da familia 2027.1 (liga-jupyter) e no Postgres da
+# familia, fixados em liga.versao. Os dados sao o dataset versionado da
+# disciplina (carga/dados/pedidos.csv): restaurar-momento recarrega essa
+# carga e conferir-momento confere as contagens-ancora do dataset.
+LIGA_SERVICO_BANCO := postgres
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers
+LIGA_CMD_CONFERIR  := $(DC) exec -T postgres psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM public.pedidos)=2091 AND round((SELECT sum(valor) FROM public.pedidos),2)=1087586.19 THEN 1 ELSE 0 END)"
+include liga.mk
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql conferir progresso gabarito testar-trilha testar-docs \
-        cenario dica cenarios rodar testar-cenarios
+        cenario dica cenarios rodar testar-cenarios \
+        testar-sem-solucao testar-com-solucao restaurar-momento
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -46,8 +59,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o banco e o JupyterLab, e carrega os dados na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso ## sobe o banco e o JupyterLab, e carrega os dados na primeira vez
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -110,8 +123,9 @@ testar-trilha: ## (manutencao) confere a trilha: vermelha sem resposta, verde co
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (manutencao) confere links, comandos e arquivos citados na documentacao
+testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
 	@python3 tests/conferir_docs.py
+	@python3 checar_familia.py .
 
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
@@ -129,3 +143,31 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+
+# ------------------------------------------------- provas publicas (sem solucao)
+testar-sem-solucao: subir ## (prova) etapas e chamados reprovam sem nada feito + docs
+	@bash scripts/esperar.sh
+	@$(PY) tests/testar_trilha.py
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta: solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ---- restaurar-momento do storytelling: recarrega a carga versionada ----
+# Sobrescreve o alvo generico do liga.mk: aqui o banco nao vem de uma imagem
+# de dados, e sim do CSV versionado da disciplina (carga/dados/pedidos.csv).
+restaurar-momento:
+	@if [ "$(SIM)" != "1" ]; then \
+	  echo "  Isto APAGA o banco e recarrega os dados do curso."; \
+	  printf "  Para confirmar, digite SIM: "; read r; \
+	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; \
+	fi
+	@$(DC) up -d
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh --limpar
+	@echo "  Dados do curso recarregados."

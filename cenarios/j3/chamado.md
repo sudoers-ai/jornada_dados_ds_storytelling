@@ -1,6 +1,6 @@
 # O eixo do tempo pulou meses
 
-**De:** Camila, de Operações
+**De:** Paulo, da Logística
 
 > O gráfico de receita por mês do **Sul** está com buracos: alguns meses
 > simplesmente não aparecem na linha, e aí a queda parece mais brusca do que

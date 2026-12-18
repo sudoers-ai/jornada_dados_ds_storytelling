@@ -1,6 +1,6 @@
 # A comparação de canais usa períodos diferentes
 
-**De:** Sofia, de Marketing
+**De:** Marina, do Marketing
 
 > O slide diz que o **app explodiu** frente à **loja**. Mas quando fui olhar, o
 > número do app é de **2026** e o da loja é de **2025**. Isso é comparar coisas

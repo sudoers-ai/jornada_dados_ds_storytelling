@@ -31,10 +31,14 @@ Parte do trabalho é julgamento. Então dividimos a prova em duas:
    ```bash
    make verificar
    ```
-3. Suba o ambiente (na primeira vez ele baixa as imagens e carrega os dados):
+3. Baixe as ferramentas prontas da Jornada (só na primeira vez) e suba o ambiente:
    ```bash
-   make subir
+   make instalar   # baixa a imagem da família (uma vez; ~3 GB de disco)
+   make subir      # liga tudo e carrega os dados da Liga
    ```
+   > As ferramentas vêm fixadas em [`liga.versao`](liga.versao) (família `2027.1`):
+   > todo aluno usa exatamente as mesmas imagens. Para trocar de versão depois,
+   > feche os desafios abertos e rode `make atualizar`.
 4. Abra o JupyterLab em **http://localhost:9821** (o notebook `00_comece_aqui` mostra como consultar os dados).
 5. Siga a trilha, etapa por etapa. A qualquer momento:
    ```bash
@@ -80,10 +84,15 @@ o que é apresentação vai para o Cogno e o professor.
 
 ## Autocontido e igual em qualquer máquina
 
-Este repositório **não depende de nenhum outro no ar**. Os dados vêm de um
-arquivo versionado (`carga/dados/pedidos.csv`), com semente fixa e versões fixas:
-as contas dão o mesmo resultado em qualquer computador. As portas (9820 e 9821)
-só ficam visíveis na sua máquina.
+Este repositório **não depende de nenhum outro no ar**. As ferramentas vêm de
+uma **imagem pronta da Jornada** (a família `2027.1`, a mesma de todos os cursos),
+fixada em `liga.versao`: você não instala Python, pandas nem nada na máquina.
+Os dados vêm de um arquivo versionado (`carga/dados/pedidos.csv`), com semente
+fixa: as contas dão o mesmo resultado em qualquer computador. As portas
+(9820 e 9821) só ficam visíveis na sua máquina.
+
+Precisa de cerca de **3 GB de disco** para a imagem e **~2 GB de memória**
+livres para o Docker.
 
 ## Mais
 
