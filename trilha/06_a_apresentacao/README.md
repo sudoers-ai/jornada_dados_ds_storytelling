@@ -12,13 +12,13 @@
 
 Tudo converge aqui: uma recomendação sustentada por dados, com a incerteza dita em voz alta. A conferência checa os números; a narrativa é avaliada por gente.
 
-## 📺 Antes de começar (apoio, opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
-
-- [Estudo de Casos](https://www.youtube.com/watch?v=BsXxfegCdBA)
+- [Aula 13 - Estudo de Casos](https://www.youtube.com/watch?v=BsXxfegCdBA)
 - [Estudo de Caso e História de Projetos Reais](https://www.youtube.com/watch?v=FThS6l5Q270)
-- [Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA)
+- [Aula 08 - Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

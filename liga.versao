@@ -1,0 +1,5 @@
+# Versao da familia de imagens e do momento de dados da Liga (ciclo 2027.1).
+# A disciplina fica presa a estas versoes: Python, bibliotecas e dados nao
+# mudam dentro do ciclo. O Makefile le este arquivo e o passa ao docker compose.
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

@@ -12,13 +12,14 @@
 
 A IA ajuda a rascunhar, mas às vezes inventa número. Quem assina a apresentação responde por cada dado. Revisar é parte do trabalho.
 
-## 📺 Antes de começar (apoio, opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
-
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ) — corte rápido
 - [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
-- [Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY)
-- [Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w)
+- [Aula 12 - Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY)
+- [Aula 11 - Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

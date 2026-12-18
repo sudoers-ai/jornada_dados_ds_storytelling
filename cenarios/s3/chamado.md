@@ -1,6 +1,6 @@
 # O número mudou entre dois slides
 
-**De:** Lúcia, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > No slide 3 a receita total é um valor, e no slide 7 é outro. E o número de
 > pedidos também não bate com o do relatório. Isso tira a confiança na

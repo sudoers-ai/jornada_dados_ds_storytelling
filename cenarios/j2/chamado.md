@@ -1,6 +1,6 @@
 # A pizza de categorias não fecha 100%
 
-**De:** Rafael, de Produto
+**De:** Bruno, de Produto
 
 > Montei uma pizza de participação por categoria, mas quando somei as fatias
 > **deu menos de 100%** e sumiu uma categoria. O script é o `chamados/j2.py`.
@@ -16,3 +16,11 @@
 3. Corrija o `chamados/j2.py`, rode de novo e confira: `make conferir c=j2`
 
 Não mexa nos pedidos: o problema é a conta das fatias.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY) — corte rápido
+<!-- videos:fim -->

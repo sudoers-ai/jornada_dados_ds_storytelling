@@ -1,5 +1,6 @@
 .env
 .env.teste
+.liga.lock
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

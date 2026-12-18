@@ -31,10 +31,14 @@ Parte do trabalho é julgamento. Então dividimos a prova em duas:
    ```bash
    make verificar
    ```
-3. Suba o ambiente (na primeira vez ele baixa as imagens e carrega os dados):
+3. Baixe as ferramentas prontas da Jornada (só na primeira vez) e suba o ambiente:
    ```bash
-   make subir
+   make instalar   # baixa a imagem da família (uma vez; ~3 GB de disco)
+   make subir      # liga tudo e carrega os dados da Liga
    ```
+   > As ferramentas vêm fixadas em [`liga.versao`](liga.versao) (família `2027.1`):
+   > todo aluno usa exatamente as mesmas imagens. Para trocar de versão depois,
+   > feche os desafios abertos e rode `make atualizar`.
 4. Abra o JupyterLab em **http://localhost:9821** (o notebook `00_comece_aqui` mostra como consultar os dados).
 5. Siga a trilha, etapa por etapa. A qualquer momento:
    ```bash
@@ -80,10 +84,50 @@ o que é apresentação vai para o Cogno e o professor.
 
 ## Autocontido e igual em qualquer máquina
 
-Este repositório **não depende de nenhum outro no ar**. Os dados vêm de um
-arquivo versionado (`carga/dados/pedidos.csv`), com semente fixa e versões fixas:
-as contas dão o mesmo resultado em qualquer computador. As portas (9820 e 9821)
-só ficam visíveis na sua máquina.
+Este repositório **não depende de nenhum outro no ar**. As ferramentas vêm de
+uma **imagem pronta da Jornada** (a família `2027.1`, a mesma de todos os cursos),
+fixada em `liga.versao`: você não instala Python, pandas nem nada na máquina.
+Os dados vêm de um arquivo versionado (`carga/dados/pedidos.csv`), com semente
+fixa: as contas dão o mesmo resultado em qualquer computador. As portas
+(9820 e 9821) só ficam visíveis na sua máquina.
+
+Precisa de cerca de **3 GB de disco** para a imagem e **~2 GB de memória**
+livres para o Docker.
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+O canal ainda não tem um curso dedicado a storytelling. Estes cortes sobre relatórios, dashboards, visualização e ética são o apoio mais próximo.
+
+**Relatórios, dashboards e decisão**
+
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc)
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY)
+- [A Verdade sobre Ciência de Dados e Relatórios!](https://www.youtube.com/shorts/KFOzX4FDQ5M)
+- [Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados](https://www.youtube.com/shorts/APn3exscQRI)
+- [Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa](https://www.youtube.com/shorts/eTZ0a0qvSmQ)
+
+**Ética e IA**
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) que ajudam a ler os números antes de contá-los.
+
+**Estatística para ler os números**
+
+- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+
+**Do dado à informação**
+
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+<!-- videos:fim aprofundar -->
 
 ## Mais
 

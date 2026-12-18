@@ -12,12 +12,13 @@
 
 Um número sozinho esconde o risco. "Ticket médio R$ 520" soa certo; "R$ 520, entre R$ 480 e R$ 560" conta a verdade. E com menos dados a faixa é mais larga.
 
-## 📺 Antes de começar (apoio, opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
-
-- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
-- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
+- [Análise Estatística  Reduzindo Ignorância, Revelando o Futuro](https://www.youtube.com/shorts/HFWOvWpJG7I) — corte rápido
+- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+- [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

@@ -1,6 +1,6 @@
 # A média esconde a piora de um grupo
 
-**De:** Henrique, do Atendimento
+**De:** Carla, do Atendimento
 
 > No painel geral está tudo estável, mas a minha equipe jura que o **Sul** piorou
 > muito no fim do ano. O número do total não deixa isso aparecer. Preciso da

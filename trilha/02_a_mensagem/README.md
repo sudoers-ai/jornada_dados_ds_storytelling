@@ -12,13 +12,14 @@
 
 "Receita por região" não é mensagem: é rótulo. A mensagem é a conclusão — "o Sul caiu no trimestre" — e cada conclusão precisa apontar para um número.
 
-## 📺 Antes de começar (apoio, opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
-
-- [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
-- [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro)
-- [Fluxo de Trabalho do Data Science](https://www.youtube.com/watch?v=TaaVzt0zuqM)
+- [A Verdade sobre Ciência de Dados e Relatórios!](https://www.youtube.com/shorts/KFOzX4FDQ5M) — corte rápido
+- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
+- [Aula 06 - Analise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro)
+- [Aula 10 - Fluxo de Trabalho do Data Science](https://www.youtube.com/watch?v=TaaVzt0zuqM)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

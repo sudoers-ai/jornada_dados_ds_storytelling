@@ -46,6 +46,9 @@ def ancoras(md):
 
 
 alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+# alvos que chegam do liga.mk comum (familia de imagens da Liga):
+if os.path.exists(os.path.join(RAIZ, "liga.mk")):
+    alvos |= set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("liga.mk"), re.M))
 etapas = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha")) if re.match(r"\d\d_", d))
 PREFIXOS = "liga|carga|scripts|docs|trilha|tests|cenarios|respostas|ia|apresentacao|gerador|ferramentas"
 RE_MAKE = re.compile(r"\bmake ([a-z][a-z0-9_-]*)([^\n|" + BT + r"]*)")

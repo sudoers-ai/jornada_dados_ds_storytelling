@@ -12,14 +12,15 @@
 
 Um gráfico pode estar tecnicamente correto e ainda assim enganar: eixo cortado, tipo errado, fatias demais. Antes de contar uma história, é preciso saber reconhecer (e consertar) o gráfico que distorce.
 
-## 📺 Antes de começar (apoio, opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-O canal @TalkSudoers ainda não tem um curso dedicado a storytelling. Estes vídeos de BI, visualização, estatística e ética são o apoio mais próximo:
-
-- [Fazendo Dashboards Analíticos (Data Modeling)](https://www.youtube.com/watch?v=pW93kToeiUE)
-- [Dashboard (Engenharia de Dados)](https://www.youtube.com/watch?v=abdkaZMI46U)
-- [Visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
-- [O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+- [A VERDADE sobre Visualizações e Modelos de Dados!](https://www.youtube.com/shorts/ewjuzvpufPY) — corte rápido
+- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+- [Aula 10-  Dashboard](https://www.youtube.com/watch?v=abdkaZMI46U)
+- [Python (1.26) - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
+- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
