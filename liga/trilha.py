@@ -144,7 +144,7 @@ def _etapa5(r, ref):
     if not isinstance(erradas, dict):
         return [(False, "preencha o dicionário 'erradas' em respostas/etapa5.py")]
     marcadas = {k for k in erradas}
-    certas = referencia.ETAPA5_ERRADAS
+    certas = referencia.etapa5_erradas()
     if marcadas != certas:
         faltam = certas - marcadas
         sobram = marcadas - certas

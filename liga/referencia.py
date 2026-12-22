@@ -7,6 +7,8 @@ usa estas contas. Troque o dado, e os numeros certos mudam junto.
 A conferencia confere os NUMEROS. A apresentacao - a narrativa, a escolha do
 grafico - nao sai daqui: ela vai para o Cogno, que pede a validacao do professor.
 """
+import hashlib
+import itertools
 import math
 
 import numpy as np
@@ -134,8 +136,22 @@ def etapa5(df):
     }
 
 
-# as afirmacoes que o rascunho da IA ERROU (o resto esta certo)
-ETAPA5_ERRADAS = {"c3", "c5"}
+# quais o rascunho da IA errou nao fica escrito: so um resumo com sal da lista
+AFIRMACOES = ("c1", "c2", "c3", "c4", "c5", "c6")
+_SAL = "ds_storytelling/etapa5"
+_RESUMO_ERRADAS = "e374d33b8a0a20b76a2a9b4888749538c14b1ab1bb2fa049253dbba7d2928381"
+
+
+def _resumo(chaves):
+    return hashlib.sha256((_SAL + ",".join(sorted(chaves))).encode("utf-8")).hexdigest()
+
+
+def etapa5_erradas():
+    for quantas in range(len(AFIRMACOES) + 1):
+        for chaves in itertools.combinations(AFIRMACOES, quantas):
+            if _resumo(chaves) == _RESUMO_ERRADAS:
+                return set(chaves)
+    raise RuntimeError("o resumo das afirmações da etapa 5 não corresponde a nenhuma lista")
 
 
 def etapa6(df):

@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """
 O que o aluno recebe nao diz quais afirmacoes da etapa 5 foram inventadas (nem o
-valor certo delas), o exemplo do roteiro 4 nao e a resposta, e a ultima linha de
+valor certo delas), o codigo nao guarda essa lista escrita, o exemplo do roteiro 4 nao e a resposta, e a ultima linha de
 uma etapa reprovada e o que falta. Roda
 sem Docker (a conferencia e testada com vizinhos de mentira).
 
     python tests/test_sem_resposta.py   (ou pytest)
 """
+import ast
 import contextlib
 import csv
 import importlib.util
@@ -65,10 +66,66 @@ def carregar_trilha():
     return trilha
 
 
+def carregar_referencia():
+    """liga/referencia.py sem numpy nem pandas: so o que ele guarda e a lista."""
+    falsos = {"numpy": types.ModuleType("numpy"), "liga": types.ModuleType("liga"),
+              "liga.dados": types.ModuleType("liga.dados")}
+    falsos["liga.dados"].pedidos = None
+    antes = {nome: sys.modules.get(nome) for nome in falsos}
+    sys.modules.update(falsos)
+    try:
+        spec = importlib.util.spec_from_file_location("referencia_de_teste",
+                                                      os.path.join(RAIZ, "liga", "referencia.py"))
+        referencia = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(referencia)
+    finally:
+        for nome, velho in antes.items():
+            if velho is None:
+                sys.modules.pop(nome, None)
+            else:
+                sys.modules[nome] = velho
+    return referencia
+
+
+def arquivos(extensoes, pastas_fora):
+    for pasta, subs, nomes in os.walk(RAIZ):
+        subs[:] = [s for s in subs if s not in pastas_fora]
+        for nome in nomes:
+            if nome.endswith(extensoes):
+                yield os.path.relpath(os.path.join(pasta, nome), RAIZ)
+
+
+def test_o_codigo_nao_escreve_uma_lista_de_afirmacoes():
+    """Nenhum conjunto, lista ou dicionario com so algumas das seis."""
+    achados = []
+    for arq in arquivos((".py",), (".git", "__pycache__", "saida", "tests", "respostas", "chamados")):
+        for no in ast.walk(ast.parse(ler(arq))):
+            itens = no.keys if isinstance(no, ast.Dict) else getattr(no, "elts", [])
+            chaves = {i.value for i in itens if isinstance(i, ast.Constant)
+                      and isinstance(i.value, str) and re.fullmatch(r"c[1-6]", i.value)}
+            if 0 < len(chaves) < 6:
+                achados.append("%s:%d" % (arq, no.lineno))
+    assert not achados, "lista de afirmacoes escrita em " + ", ".join(achados)
+
+
+def test_nenhum_texto_junta_as_inventadas():
+    referencia = carregar_referencia()
+    assert hasattr(referencia, "etapa5_erradas"), "a lista das inventadas tem de vir do resumo"
+    certas = referencia.etapa5_erradas()
+    assert 0 < len(certas) < 6, "o resumo da etapa 5 nao da uma lista plausivel"
+    achados = []
+    for arq in arquivos((".md", ".py", ".sh", ".txt", ".yml", ".yaml"),
+                        (".git", "__pycache__", "saida", "respostas", "apresentacao", "chamados")):
+        for n, linha in enumerate(ler(arq).splitlines(), 1):
+            if set(re.findall(r"\bc[1-6]\b", linha)) == certas:
+                achados.append("%s:%d" % (arq, n))
+    assert not achados, "as inventadas aparecem juntas em " + ", ".join(achados)
+
+
 def test_a_conferencia_da_etapa_5_conta_e_nao_nomeia():
     trilha = carregar_trilha()
     # afirmacoes de mentira: este arquivo tambem e publico
-    trilha.referencia.ETAPA5_ERRADAS = {"c2", "c4"}
+    trilha.referencia.etapa5_erradas = lambda: {"c2", "c4"}
     ref = {"c2": 10.0, "c4": 20.0}
     casos = [
         ({}, "falta marcar 2"),
