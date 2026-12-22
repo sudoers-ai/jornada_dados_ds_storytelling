@@ -30,7 +30,7 @@ def salvar(nome):
     print("  salvo: saida/%s" % nome)
 
 
-# g1: barras de receita por regiao com o eixo comecando em 400 mil (eixo truncado)
+# g1
 rec = df.groupby("regiao")["valor"].sum().sort_values(ascending=False)
 plt.figure()
 plt.bar(rec.index, rec.values)
@@ -38,28 +38,28 @@ plt.ylim(400000, rec.max() * 1.02)
 plt.title("g1 - Receita por região")
 salvar("g1.png")
 
-# g2: pizza de categorias por NUMERO de pedidos (grandeza errada: devia ser receita)
+# g2
 qtd = df.groupby("categoria")["id_pedido"].count()
 plt.figure()
 plt.pie(qtd.values, labels=qtd.index, autopct="%1.0f%%")
 plt.title("g2 - Categorias por número de pedidos")
 salvar("g2.png")
 
-# g3: a evolucao mensal do Sul desenhada como PIZZA (tipo errado)
+# g3
 sul = df[df["regiao"] == "Sul"].groupby("mes")["valor"].sum()
 plt.figure()
 plt.pie(sul.values, labels=sul.index)
 plt.title("g3 - Receita do Sul mês a mês")
 salvar("g3.png")
 
-# g4: pizza com as 15 fatias regiao x canal (muitas fatias)
+# g4
 rc = df.groupby(["regiao", "canal"])["valor"].sum()
 plt.figure()
 plt.pie(rc.values, labels=["%s/%s" % (a, b) for a, b in rc.index])
 plt.title("g4 - Receita por região e canal")
 salvar("g4.png")
 
-# g5: receita e numero de pedidos no MESMO eixo, cores que confundem (escala dupla)
+# g5
 por_mes = df.groupby("mes").agg(receita=("valor", "sum"), pedidos=("id_pedido", "count"))
 plt.figure()
 plt.plot(range(len(por_mes)), por_mes["receita"].values, color="orange", label="receita")

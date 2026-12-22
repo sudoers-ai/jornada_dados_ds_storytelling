@@ -18,6 +18,7 @@ import os
 import re
 import statistics
 import sys
+import tokenize
 import types
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -187,6 +188,27 @@ def test_o_codigo_nao_escreve_as_escolhas():
 def test_o_catalogo_de_defeitos_nao_segue_a_ordem_dos_graficos():
     codigos = list(carregar_referencia().CODIGOS_DEFEITO)
     assert codigos == sorted(codigos), "o catalogo de defeitos tem de estar em ordem alfabetica"
+
+
+def test_o_exemplo_da_etapa_1_so_identifica_cada_grafico():
+    with tokenize.open(os.path.join(RAIZ, "exemplos", "graficos_ruins.py")) as fh:
+        comentarios = [t.string for t in tokenize.generate_tokens(fh.readline)
+                       if t.type == tokenize.COMMENT and "coding" not in t.string]
+    # nao mostra o comentario na falha: ele pode ser a resposta
+    assert comentarios == ["# " + g for g in GRAFICOS], "comentario do exemplo diz mais que o grafico"
+
+
+def listas_de_codigos(*partes):
+    """Os codigos de defeito de cada linha que cita mais de um, na ordem escrita."""
+    codigo = r"\b(?:%s)\b" % "|".join(carregar_referencia().CODIGOS_DEFEITO)
+    achadas = [re.findall(codigo, linha) for linha in ler(*partes).splitlines()]
+    return [lista for lista in achadas if len(lista) > 1]
+
+
+def test_o_roteiro_da_etapa_1_lista_os_codigos_em_ordem_alfabetica():
+    codigos = sorted(carregar_referencia().CODIGOS_DEFEITO)
+    listas = listas_de_codigos("trilha", "01_o_grafico_certo", "README.md")
+    assert listas == [codigos], "o roteiro da etapa 1 tem de listar os codigos em ordem alfabetica"
 
 
 def referencia_sem_contas():
