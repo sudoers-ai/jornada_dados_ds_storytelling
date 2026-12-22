@@ -99,6 +99,18 @@ def test_s2_a_conferencia_mede_o_que_o_chamado_pede():
     assert not all(ok for ok, _ in receita), "a variacao da receita nao e o que o chamado pede"
 
 
+def test_p1_o_enunciado_diz_tudo_o_que_a_conferencia_cobra():
+    texto = chamado("p1")
+    ref = cenario("p1")._ref()
+    faltam = [k for k in ref if "`%s`" % k not in texto]
+    assert not faltam, "a conferencia cobra e o chamado nao diz: %s" % ", ".join(faltam)
+    assert "3 últimos meses" in texto and "3 anteriores" in texto, "falta o periodo da queda"
+    assert ref["queda_sul_pct"] > 0 and "positivo" in texto, "falta o sinal esperado da queda"
+    assert "mais pesa" in texto, "falta dizer por que a fatia de Notebooks e pedida"
+    df = _pedidos()
+    assert df.groupby("categoria")["valor"].sum().idxmax() == "Notebooks"
+
+
 if __name__ == "__main__":
     erros = 0
     for nome, teste in sorted((n, f) for n, f in globals().items() if n.startswith("test_")):
