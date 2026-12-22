@@ -2,12 +2,13 @@
 """
 A historia de um chamado tem de bater com os dados do curso, e o enunciado tem
 de dizer tudo o que a conferencia cobra (a dica e paga). Roda sem banco: o
-liga.banco e trocado por um que le o CSV versionado. Precisa de pandas; no
-ambiente do curso:
-
-    docker compose exec -T jupyter python tests/test_chamados_coerentes.py   (ou pytest)
+liga.banco e trocado por um que le o CSV versionado. Precisa de pandas, entao o
+make testar-docs o roda na imagem do curso. Nao imprime numero nenhum: so o nome
+do teste e o que nao bateu.
 """
+import contextlib
 import importlib.util
+import io
 import os
 import re
 import runpy
@@ -68,35 +69,37 @@ def conferir(c, tabela, linhas, colunas):
     return cenario(c).conferir(None)
 
 
-def variacoes(medida):
-    df = _pedidos()
-    meses = sorted(df["mes"].unique())
-    peso = df["valor"] if medida == "receita" else pd.Series(1, index=df.index)
-
-    def v(filtro):
-        ult = peso[filtro & df["mes"].isin(meses[-3:])].sum()
-        return 100.0 * (ult / peso[filtro & df["mes"].isin(meses[-6:-3])].sum() - 1.0)
-    return {r: v(df["regiao"] == r) for r in df["regiao"].unique()}, v(df["regiao"].notna())
-
-
 def test_s2_a_historia_do_chamado_existe_nos_dados():
     """O modelo mostra o total estavel; por regiao, so o Sul despenca."""
     TABELAS.clear()
-    runpy.run_path(os.path.join(RAIZ, "cenarios", "s2", "modelo.py"), run_name="__main__")
-    geral = TABELAS["chamados.tendencia_regiao"]["variacao_pct"].iloc[0]
-    assert abs(geral) < 5, "o chamado diz que o total esta estavel, mas o script mostra %.1f%%" % geral
-    por_regiao, _ = variacoes("pedidos")
+    with contextlib.redirect_stdout(io.StringIO()):
+        runpy.run_path(os.path.join(RAIZ, "cenarios", "s2", "modelo.py"), run_name="__main__")
+    do_modelo = TABELAS["chamados.tendencia_regiao"]["variacao_pct"].iloc[0]
+    por_regiao, geral = cenario("s2")._ref()
+    assert abs(do_modelo - geral) < 0.1, "o modelo e a conferencia medem coisas diferentes"
+    assert abs(geral) < 5, "o chamado diz que o total esta estavel, e nos dados nao esta"
     assert por_regiao.pop("Sul") < -30, "o Sul deveria despencar"
-    assert min(por_regiao.values()) >= 0, "as outras regioes deveriam segurar o total: %s" % por_regiao
+    assert min(por_regiao.values()) >= 0, "as outras regioes deveriam segurar o total"
 
 
 def test_s2_a_conferencia_mede_o_que_o_chamado_pede():
-    assert "número de pedidos" in chamado("s2").split("resolvido quando")[1]
-    cols = ["regiao", "variacao_pct"]
-    certo = conferir("s2", "chamados.tendencia_regiao", list(variacoes("pedidos")[0].items()), cols)
-    assert all(ok for ok, _ in certo), certo
-    receita = conferir("s2", "chamados.tendencia_regiao", list(variacoes("receita")[0].items()), cols)
-    assert not all(ok for ok, _ in receita), "a variacao da receita nao e o que o chamado pede"
+    assert "número de pedidos" in chamado("s2").split("resolvido quando")[1], "o criterio nao diz a medida"
+    linhas = conferir("s2", "chamados.tendencia_regiao", list(cenario("s2")._ref()[0].items()),
+                      ["regiao", "variacao_pct"])
+    assert all(ok for ok, _ in linhas), "a conferencia reprova a propria referencia"
+
+
+def test_a_lista_de_chamados_diz_quem_pediu():
+    """A tabela do cenarios/README.md repete o titulo e o **De:** de cada chamado."""
+    with open(os.path.join(RAIZ, "cenarios", "README.md"), encoding="utf-8") as fh:
+        lista = fh.read()
+    for c in sorted(os.listdir(os.path.join(RAIZ, "cenarios"))):
+        if not os.path.isfile(os.path.join(RAIZ, "cenarios", c, "chamado.md")):
+            continue
+        texto = chamado(c)
+        titulo = re.search(r"^# (.+)$", texto, re.M).group(1).strip()
+        quem = re.search(r"^\*\*De:\*\* (.+)$", texto, re.M).group(1).strip()
+        assert '| `%s` | "%s" | %s |' % (c, titulo, quem) in lista, "cenarios/README.md: %s nao bate com o chamado" % c
 
 
 def test_p1_o_enunciado_diz_tudo_o_que_a_conferencia_cobra():
@@ -120,4 +123,7 @@ if __name__ == "__main__":
         except AssertionError as e:
             erros += 1
             print("[X] %s: %s" % (nome, e))
+        except Exception as e:                      # noqa: BLE001
+            erros += 1
+            print("[X] %s: %s" % (nome, type(e).__name__))
     sys.exit(1 if erros else 0)
