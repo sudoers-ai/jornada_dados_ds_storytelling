@@ -198,7 +198,7 @@ def test_o_exemplo_da_etapa_1_so_identifica_cada_grafico():
     assert comentarios == ["# " + g for g in GRAFICOS], "comentario do exemplo diz mais que o grafico"
 
 
-TITULOS = ["g1 - Receita por região", "g2 - Pedidos por categoria", "g3 - Receita do Sul mês a mês",
+TITULOS = ["g1 - Receita por região", "g2 - Pedidos por categoria", "g3 - Receita do Sul",
            "g4 - Receita por região e canal", "g5 - Receita e pedidos por mês"]
 
 
@@ -207,6 +207,14 @@ def test_os_titulos_do_exemplo_da_etapa_1_so_dizem_o_assunto():
     # nao mostra o titulo na falha: ele pode ser a resposta
     diferentes = [g for g, achado, certo in zip(GRAFICOS, titulos, TITULOS) if achado != certo]
     assert len(titulos) == len(TITULOS) and not diferentes, "titulo alem do assunto em " + ", ".join(diferentes)
+
+
+def test_os_pedidos_de_numero_da_etapa_1_nao_destacam_palavra():
+    pedidos = re.findall(r'(?m)^\s*"(g[1-5])": None,\s*#\s*(.+)$', ler("respostas", "etapa1.py"))
+    # nao mostra o comentario na falha: ele pode ser a resposta
+    assert tuple(g for g, _ in pedidos) == GRAFICOS, "cada grafico tem um pedido de numero"
+    destacados = [g for g, texto in pedidos if re.search(r"\b[^\W\d_a-z]{2,}\b", texto)]
+    assert not destacados, "palavra em destaque no pedido de " + ", ".join(destacados)
 
 
 def listas_de_codigos(*partes):

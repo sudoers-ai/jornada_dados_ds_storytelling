@@ -15,7 +15,7 @@ defeitos = {
 
 numeros = {
     "g1": None,   # quantas vezes o Sudeste fatura mais que o Norte
-    "g2": None,   # quanto Brindes representa da RECEITA (%)
+    "g2": None,   # quanto Brindes representa da receita (%)
     "g3": None,   # quanto o Sul caiu no último trimestre (%)
     "g4": None,   # quanto a maior região representa da receita (%)
     "g5": None,   # quanto a receita cresceu de 2025 para 2026 (%)

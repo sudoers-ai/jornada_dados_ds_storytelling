@@ -49,7 +49,7 @@ salvar("g2.png")
 sul = df[df["regiao"] == "Sul"].groupby("mes")["valor"].sum()
 plt.figure()
 plt.pie(sul.values, labels=sul.index)
-plt.title("g3 - Receita do Sul mês a mês")
+plt.title("g3 - Receita do Sul")
 salvar("g3.png")
 
 # g4
