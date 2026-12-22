@@ -11,8 +11,8 @@
 
 ## Como resolver
 
-1. Rode: `make rodar f=chamados/s2.py`. Hoje ele devolve uma linha só, "geral", e some a piora do Sul.
-2. Quebre a conta por região.
-3. Corrija, rode de novo e confira: `make conferir c=s2`
+Este é um chamado 🔴 Sênior: o pedido traz só o sintoma, e a causa é sua para descobrir.
 
-A média geral pode ficar estável enquanto uma região despenca. É isso que a quebra revela.
+1. Rode: `make rodar f=chamados/s2.py` e olhe o que ele grava.
+2. Decida que conta mostra quem caiu de verdade.
+3. Corrija o `chamados/s2.py`, rode de novo e confira: `make conferir c=s2`

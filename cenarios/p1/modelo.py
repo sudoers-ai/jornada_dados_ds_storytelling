@@ -15,7 +15,7 @@ df = sql("SELECT regiao, canal, categoria, valor, to_char(dt_pedido,'YYYY') AS a
          "to_char(date_trunc('month',dt_pedido),'YYYY-MM') AS mes FROM public.pedidos")
 total = df["valor"].sum()
 
-# ⚠️ vinte indicadores, muitos irrelevantes, e alguns dos importantes errados.
+# vinte indicadores: nem todos decidem, e nem todos estão calculados certo.
 indicadores = {}
 for reg in df["regiao"].unique():
     indicadores["receita_%s" % reg] = df[df["regiao"] == reg]["valor"].sum()
@@ -23,7 +23,6 @@ for can in df["canal"].unique():
     indicadores["pedidos_%s" % can] = (df["canal"] == can).sum()
 for cat in df["categoria"].unique():
     indicadores["ticket_%s" % cat] = df[df["categoria"] == cat]["valor"].mean()
-# os "da decisao" entram, mas calculados errado (media simples do ano todo, nao o trimestre)
 indicadores["queda_sul_pct"] = 0.0
 indicadores["app_share_2026_pct"] = 100.0 * df[df["canal"] == "app"]["valor"].sum() / total
 indicadores["notebooks_share_pct"] = 100.0 * df[df["categoria"] == "Notebooks"]["valor"].sum() / total

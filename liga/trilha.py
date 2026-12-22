@@ -223,6 +223,7 @@ def conferir(n, estados=None):
 def status():
     print()
     print("%sO seu placar na trilha%s" % (N, F))
+    print("%sAs %d etapas contam; não há etapas extras. Os chamados: make cenarios%s" % (C, len(ETAPAS), F))
     print()
     feitas = 0
     for n, nome, pasta in ETAPAS:

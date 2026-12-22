@@ -10,8 +10,10 @@
 
 ## Como resolver
 
-1. Rode: `make rodar f=chamados/p2.py` e some a coluna. Vai dar muito mais que 1,08 milhão.
-2. Olhe o `JOIN` da consulta: uma linha de pedido está casando com várias linhas.
-3. Corrija, rode de novo e confira: `make conferir c=p2`
+Este é um chamado 🟡 Pleno: o pedido traz só o sintoma, e a causa é sua para descobrir.
 
-Não mexa nos pedidos: o problema é a consulta, que conta cada pedido mais de uma vez.
+1. Rode: `make rodar f=chamados/p2.py` e compare a soma geral com o faturamento verdadeiro.
+2. Descubra de onde vem a diferença.
+3. Corrija o `chamados/p2.py`, rode de novo e confira: `make conferir c=p2`
+
+Não mexa nos pedidos: o problema está no script.

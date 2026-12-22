@@ -94,6 +94,12 @@ fixa: as contas dão o mesmo resultado em qualquer computador. As portas
 Precisa de cerca de **3 GB de disco** para a imagem e **~2 GB de memória**
 livres para o Docker.
 
+## 📺 Recursos complementares
+
+Vídeos e aulas do canal **@TalkSudoers** que apoiam esta trilha. São opcionais:
+cada etapa aponta os que casam com ela; abaixo ficam os cortes de apoio e o
+material para aprofundar.
+
 <!-- videos:inicio apoio -->
 ## 🎬 Cortes de apoio
 
