@@ -13,8 +13,7 @@ from liga.banco import motor, sql
 v = sql("SELECT valor FROM public.pedidos WHERE regiao='Sul' AND to_char(dt_pedido,'YYYY')='2026'")["valor"].astype(float)
 ponto = v.mean()
 
-# ⚠️ o problema esta aqui: a "faixa" repete o ponto. Isso diz que nao ha
-# incerteza nenhuma - o oposto da verdade com poucos pedidos.
+# a estimativa e a faixa
 inferior = ponto
 superior = ponto
 

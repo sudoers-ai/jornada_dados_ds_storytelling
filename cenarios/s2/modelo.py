@@ -13,8 +13,7 @@ from liga.banco import motor, sql
 df = sql("SELECT regiao, to_char(date_trunc('month',dt_pedido),'YYYY-MM') AS mes, valor FROM public.pedidos")
 meses = sorted(df["mes"].unique())
 
-# ⚠️ o problema esta aqui: calcula a variacao GERAL (todas as regioes juntas) e
-# devolve uma linha so. A queda do Sul se dilui na media e some.
+# a variação do último trimestre
 ult3 = df[df["mes"].isin(meses[-3:])]["valor"].sum()
 ant3 = df[df["mes"].isin(meses[-6:-3])]["valor"].sum()
 geral = 100.0 * (ult3 / ant3 - 1.0)

@@ -10,8 +10,7 @@ import pandas as pd
 
 from liga.banco import motor, sql
 
-# ⚠️ o problema esta aqui: o JOIN com a visao vendas_mensais casa cada pedido
-# com VARIAS linhas (uma por mes/canal/categoria da regiao), e a soma dobra.
+# a receita total por região
 df = sql('''
     SELECT p.regiao, sum(p.valor) AS receita
     FROM public.pedidos p

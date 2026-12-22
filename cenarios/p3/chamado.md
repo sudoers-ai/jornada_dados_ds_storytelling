@@ -11,8 +11,10 @@
 
 ## Como resolver
 
-1. Rode: `make rodar f=chamados/p3.py` e veja que cada canal usa um ano.
-2. Alinhe tudo ao mesmo período (2026).
-3. Corrija, rode de novo e confira: `make conferir c=p3`
+Este é um chamado 🟡 Pleno: o pedido traz só o sintoma, e a causa é sua para descobrir.
 
-Não mexa nos pedidos: o problema é comparar anos diferentes.
+1. Rode: `make rodar f=chamados/p3.py` e olhe as fatias que saem.
+2. Descubra de onde sai a conta de cada canal.
+3. Corrija o `chamados/p3.py`, rode de novo e confira: `make conferir c=p3`
+
+Não mexa nos pedidos: o problema está no script.
