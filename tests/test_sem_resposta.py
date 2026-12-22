@@ -211,6 +211,12 @@ def test_o_roteiro_da_etapa_1_lista_os_codigos_em_ordem_alfabetica():
     assert listas == [codigos], "o roteiro da etapa 1 tem de listar os codigos em ordem alfabetica"
 
 
+def test_o_arquivo_de_resposta_da_etapa_1_lista_os_codigos_em_ordem_alfabetica():
+    codigos = sorted(carregar_referencia().CODIGOS_DEFEITO)
+    listas = listas_de_codigos("respostas", "etapa1.py")
+    assert listas == [codigos], "respostas/etapa1.py tem de listar os codigos em ordem alfabetica"
+
+
 def referencia_sem_contas():
     """liga/referencia.py com as contas de mentira, para chamar etapa1, 3 e 6."""
     referencia = carregar_referencia()

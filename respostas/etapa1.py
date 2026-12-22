@@ -3,7 +3,7 @@
 # (leia o roteiro em trilha/01_o_grafico_certo/README.md).
 #
 # Os códigos de defeito possíveis:
-#   eixo_truncado    grandeza_errada    tipo_errado    muitas_fatias    escala_dupla
+#   eixo_truncado    escala_dupla    grandeza_errada    muitas_fatias    tipo_errado
 
 defeitos = {
     "g1": None,
