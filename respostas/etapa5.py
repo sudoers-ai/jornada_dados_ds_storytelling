@@ -4,5 +4,5 @@
 # Veja trilha/05_a_ia_escreveu/README.md.
 
 erradas = {
-    # "c3": 42.6,
+    # "cN": 0.0,
 }

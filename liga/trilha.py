@@ -209,13 +209,13 @@ def conferir(n, estados=None):
         print("  %s %s" % (V + "✅" + F if ok else R + "❌" + F, texto))
     print()
     if pend:
-        print("%s❌ Ainda não: %s%s" % (R, pend[0], F))
         if n:
             print("   %s🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo "
                   "resolve. Leia o «Perguntas frequentes» do curso, rode make conferir e=%d para ver o que falta e peça "
                   "ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado "
                   "ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde "
                   "com uma dica enigmática, nunca com a resposta pronta.%s" % (C, n, F))
+        print("%s❌ Ainda não: %s%s" % (R, pend[0], F))
         return 1
     print("%s✅ Etapa %d conferida.%s" % (V, n, F))
     if n == 6:

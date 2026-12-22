@@ -42,9 +42,8 @@ make conferir e=5
 ```
 
 ```text
-  ✅ você marcou exatamente as afirmações inventadas (c3, c5)
-  ✅ c3: o valor certo bate com os dados
-  ✅ c5: o valor certo bate com os dados
+  ✅ você marcou exatamente as afirmações inventadas (...)
+  ✅ ...: o valor certo bate com os dados
 
 ✅ Etapa 5 conferida.
 ```
