@@ -94,6 +94,27 @@ def test_etapas_3_e_6_a_regiao_em_alerta_e_a_que_perdeu_pedidos():
     assert referencia.etapa6(_pedidos())["recomendacao_regiao"] == perderam[0], "a etapa 6 nao segue o criterio"
 
 
+def test_etapa_3_canal_categoria_e_peso_seguem_o_criterio_do_roteiro():
+    """O roteiro diz a conta de cada resposta; a conferencia aceita essa e so essa."""
+    from liga import referencia, trilha
+    df = _pedidos()
+    ref = referencia.etapa3(df)
+    por_ano = df.pivot_table(index="canal", columns="ano", values="valor", aggfunc="sum")
+    fatia = por_ano / por_ano.sum()
+    ganharam = list(fatia.index[fatia["2026"] > fatia["2025"]])
+    assert len(ganharam) == 1, "mais de um canal ganhou fatia: o criterio do roteiro nao aponta um so"
+    for i, chave, certo, coluna in ((1, "canal_em_alta", ganharam[0], "canal"),
+                                    (2, "categoria_lider", df.groupby("categoria")["valor"].sum().idxmax(), "categoria")):
+        for opcao in df[coluna].unique():
+            aceita = trilha._etapa3(dict(ref, **{chave: opcao}), ref)[i][0]
+            assert aceita == (opcao == certo), "%s: a conferencia nao segue o criterio do roteiro" % chave
+    peso = 100.0 * df.groupby("regiao")["valor"].sum().max() / df["valor"].sum()
+    assert trilha._etapa3(dict(ref, participacao_lider_pct=peso), ref)[3][0], "o peso nos 24 meses nao passa"
+    so_2026 = df[df["ano"] == "2026"]
+    peso = 100.0 * so_2026.groupby("regiao")["valor"].sum().max() / so_2026["valor"].sum()
+    assert not trilha._etapa3(dict(ref, participacao_lider_pct=peso), ref)[3][0], "o periodo do roteiro nao importa"
+
+
 def test_s2_a_conferencia_mede_o_que_o_chamado_pede():
     assert "número de pedidos" in chamado("s2").split("resolvido quando")[1], "o criterio nao diz a medida"
     linhas = conferir("s2", "chamados.tendencia_regiao", list(cenario("s2")._ref()[0].items()),
