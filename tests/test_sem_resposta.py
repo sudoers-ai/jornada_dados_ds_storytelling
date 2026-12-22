@@ -198,6 +198,17 @@ def test_o_exemplo_da_etapa_1_so_identifica_cada_grafico():
     assert comentarios == ["# " + g for g in GRAFICOS], "comentario do exemplo diz mais que o grafico"
 
 
+TITULOS = ["g1 - Receita por região", "g2 - Pedidos por categoria", "g3 - Receita do Sul mês a mês",
+           "g4 - Receita por região e canal", "g5 - Receita e pedidos por mês"]
+
+
+def test_os_titulos_do_exemplo_da_etapa_1_so_dizem_o_assunto():
+    titulos = re.findall(r'plt\.title\("([^"]*)"\)', ler("exemplos", "graficos_ruins.py"))
+    # nao mostra o titulo na falha: ele pode ser a resposta
+    diferentes = [g for g, achado, certo in zip(GRAFICOS, titulos, TITULOS) if achado != certo]
+    assert len(titulos) == len(TITULOS) and not diferentes, "titulo alem do assunto em " + ", ".join(diferentes)
+
+
 def listas_de_codigos(*partes):
     """Os codigos de defeito de cada linha que cita mais de um, na ordem escrita."""
     codigo = r"\b(?:%s)\b" % "|".join(carregar_referencia().CODIGOS_DEFEITO)

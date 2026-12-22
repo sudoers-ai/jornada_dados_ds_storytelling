@@ -42,7 +42,7 @@ salvar("g1.png")
 qtd = df.groupby("categoria")["id_pedido"].count()
 plt.figure()
 plt.pie(qtd.values, labels=qtd.index, autopct="%1.0f%%")
-plt.title("g2 - Categorias por número de pedidos")
+plt.title("g2 - Pedidos por categoria")
 salvar("g2.png")
 
 # g3
@@ -65,7 +65,7 @@ plt.figure()
 plt.plot(range(len(por_mes)), por_mes["receita"].values, color="orange", label="receita")
 plt.plot(range(len(por_mes)), por_mes["pedidos"].values, color="red", label="pedidos")
 plt.legend()
-plt.title("g5 - Receita e pedidos por mês (mesmo eixo)")
+plt.title("g5 - Receita e pedidos por mês")
 salvar("g5.png")
 
 print("Pronto. Abra os cinco PNG em saida/ e aponte o defeito de cada um em respostas/etapa1.py")
