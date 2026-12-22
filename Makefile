@@ -118,8 +118,9 @@ testar-trilha: ## (manutencao) confere a trilha: vermelha sem resposta
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
+testar-docs: ## (prova) coerencia dos .md e dos chamados, e sentinela da familia de imagens
 	@python3 tests/conferir_docs.py
+	@$(DC) run --rm --no-deps -T jupyter python tests/test_chamados_coerentes.py
 	@python3 checar_familia.py .
 	@$(MAKE) --no-print-directory conferir-videos
 	@python3 tests/test_sem_resposta.py

@@ -2,12 +2,12 @@
 
 **De:** Carla, do Atendimento
 
-> No painel geral está tudo estável, mas a minha equipe jura que o **Sul** piorou
-> muito no fim do ano. O número do total não deixa isso aparecer. Preciso da
-> variação do último trimestre **por região**, para ver quem caiu de verdade. O
-> script é o `chamados/s2.py`.
+> No painel geral, o **número de pedidos** está estável, mas a minha equipe jura
+> que o **Sul** piorou muito no fim do ano. O número do total não deixa isso
+> aparecer. Preciso da variação dos pedidos no último trimestre **por região**,
+> para ver quem caiu de verdade. O script é o `chamados/s2.py`.
 
-**Está resolvido quando:** `chamados.tendencia_regiao` tem uma linha **por região**, com a variação (%) da receita do último trimestre ante os três meses anteriores.
+**Está resolvido quando:** `chamados.tendencia_regiao` tem uma linha **por região**, com a variação (%) do **número de pedidos** do último trimestre ante os três meses anteriores.
 
 ## Como resolver
 

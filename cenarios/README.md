@@ -43,24 +43,24 @@ no lugar privado. Aqui vai só a lista — o pedido inteiro está em cada `cenar
 | | O chamado | Quem pediu |
 |---|---|---|
 | `j1` | "Este gráfico engana" | Marina, do Marketing |
-| `j2` | "A pizza de categorias não fecha 100%" | Rafael, de Produto |
-| `j3` | "O eixo do tempo pulou meses" | Camila, de Operações |
+| `j2` | "A pizza de categorias não fecha 100%" | Bruno, de Produto |
+| `j3` | "O eixo do tempo pulou meses" | Paulo, da Logística |
 
 ### 🟡 Pleno
 
 | | O chamado | Quem pediu |
 |---|---|---|
 | `p1` | "O painel tem 20 números e nenhuma resposta" | Teresa, diretora de Operações |
-| `p2` | "O total do painel não bate com o financeiro" | Paulo, do Financeiro |
-| `p3` | "A comparação de canais usa períodos diferentes" | Sofia, de Marketing |
+| `p2` | "O total do painel não bate com o financeiro" | Rafaela, da Controladoria |
+| `p3` | "A comparação de canais usa períodos diferentes" | Marina, do Marketing |
 
 ### 🔴 Sênior
 
 | | O chamado | Quem pediu |
 |---|---|---|
 | `s1` | "A diretoria não entendeu a incerteza" | Teresa, diretora de Operações |
-| `s2` | "A média esconde a piora de um grupo" | Henrique, do Atendimento |
-| `s3` | "O número mudou entre dois slides" | Lúcia, da Diretoria |
+| `s2` | "A média esconde a piora de um grupo" | Carla, do Atendimento |
+| `s3` | "O número mudou entre dois slides" | Teresa, diretora de Operações |
 
 ## Testar
 
