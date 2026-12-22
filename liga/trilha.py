@@ -150,9 +150,10 @@ def _etapa5(r, ref):
         sobram = marcadas - certas
         detalhe = []
         if faltam:
-            detalhe.append("falta marcar %s" % ", ".join(sorted(faltam)))
+            detalhe.append("falta marcar %d" % len(faltam))
         if sobram:
-            detalhe.append("marcou de errado %s (essas estão certas no texto)" % ", ".join(sorted(sobram)))
+            detalhe.append("marcou de errado %d (%s no texto)"
+                           % (len(sobram), "essa está certa" if len(sobram) == 1 else "essas estão certas"))
         linhas.append((False, "as afirmações inventadas ainda não estão certas: %s" % "; ".join(detalhe)))
         return linhas
     linhas.append((True, "você marcou exatamente as afirmações inventadas (%s)" % ", ".join(sorted(certas))))

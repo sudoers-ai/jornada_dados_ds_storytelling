@@ -1,16 +1,20 @@
 # -*- coding: utf-8 -*-
 """
 O que o aluno recebe nao diz quais afirmacoes da etapa 5 foram inventadas (nem o
-valor certo delas), e a ultima linha de uma etapa reprovada e o que falta. Roda
+valor certo delas), o exemplo do roteiro 4 nao e a resposta, e a ultima linha de
+uma etapa reprovada e o que falta. Roda
 sem Docker (a conferencia e testada com vizinhos de mentira).
 
     python tests/test_sem_resposta.py   (ou pytest)
 """
 import contextlib
+import csv
 import importlib.util
 import io
+import math
 import os
 import re
+import statistics
 import sys
 import types
 
@@ -59,6 +63,40 @@ def carregar_trilha():
             else:
                 sys.modules[nome] = velho
     return trilha
+
+
+def test_a_conferencia_da_etapa_5_conta_e_nao_nomeia():
+    trilha = carregar_trilha()
+    # afirmacoes de mentira: este arquivo tambem e publico
+    trilha.referencia.ETAPA5_ERRADAS = {"c2", "c4"}
+    ref = {"c2": 10.0, "c4": 20.0}
+    casos = [
+        ({}, "falta marcar 2"),
+        ({"c2": 0}, "falta marcar 1"),
+        ({"c2": 0, "c4": 0, "c6": 0}, "marcou de errado 1 (essa está certa no texto)"),
+        ({"c1": 0, "c6": 0}, "falta marcar 2; marcou de errado 2 (essas estão certas no texto)"),
+    ]
+    for erradas, detalhe in casos:
+        linhas = trilha._etapa5({"erradas": erradas}, ref)
+        assert linhas == [(False, "as afirmações inventadas ainda não estão certas: " + detalhe)], linhas
+    assert all(ok for ok, _ in trilha._etapa5({"erradas": dict(ref)}, ref))
+
+
+def test_exemplo_do_roteiro_4_fica_longe_das_respostas():
+    with open(os.path.join(RAIZ, "carga", "dados", "pedidos.csv"), encoding="utf-8") as fh:
+        pedidos = list(csv.DictReader(fh))
+    respostas = []
+    for valores in ([float(p["valor"]) for p in pedidos],
+                    [float(p["valor"]) for p in pedidos
+                     if p["regiao"] == "Sul" and p["dt_pedido"].startswith("2026")]):
+        media = statistics.mean(valores)
+        margem = 1.96 * statistics.stdev(valores) / math.sqrt(len(valores))
+        respostas += [media, media - margem, media + margem]
+    exemplo = [float(n) for n in re.findall(r"R\$ (\d+)", ler("trilha", "04_a_incerteza", "README.md"))]
+    assert exemplo, "o exemplo do roteiro 4 sumiu"
+    # 10% de folga: a conferencia aceita 3%
+    perto = [n for n in exemplo if any(abs(n - r) <= 0.10 * r for r in respostas)]
+    assert not perto, "%d numero(s) do exemplo perto da resposta" % len(perto)
 
 
 def test_a_ultima_linha_da_etapa_reprovada_e_o_que_falta():

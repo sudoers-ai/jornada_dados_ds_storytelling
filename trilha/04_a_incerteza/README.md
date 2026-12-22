@@ -10,7 +10,7 @@
 
 ## 🎯 Por que esta etapa existe
 
-Um número sozinho esconde o risco. "Ticket médio R$ 520" soa certo; "R$ 520, entre R$ 480 e R$ 560" conta a verdade. E com menos dados a faixa é mais larga.
+Um número sozinho esconde o risco. "Ticket médio R$ 900" soa certo; "R$ 900, entre R$ 850 e R$ 950" conta a verdade. E com menos dados a faixa é mais larga.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
