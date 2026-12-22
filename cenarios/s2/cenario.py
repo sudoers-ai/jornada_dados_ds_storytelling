@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""s2: a media geral esconde a queda de uma regiao. Quebrar por regiao."""
+"""s2: a media geral esconde a queda de uma regiao. Quebrar por regiao.
+
+A medida e o NUMERO DE PEDIDOS: nele o total fica estavel e so o Sul despenca. Na
+receita, puxada por poucos notebooks caros, quase todas as regioes caem juntas e a
+historia do chamado nao existe (tests/test_chamados_coerentes.py guarda isso).
+"""
 from liga.banco import executar, sql, valor
 from liga.cenarios import Recusa, dados_intactos
 
@@ -17,15 +22,14 @@ def desfazer():
 
 
 def _ref():
-    df = sql("SELECT regiao, to_char(date_trunc('month',dt_pedido),'YYYY-MM') AS mes, valor FROM public.pedidos")
+    """(a variacao do numero de pedidos por regiao, a variacao geral), em %."""
+    df = sql("SELECT regiao, to_char(date_trunc('month',dt_pedido),'YYYY-MM') AS mes FROM public.pedidos")
     meses = sorted(df["mes"].unique())
-    out = {}
-    for reg in df["regiao"].unique():
-        sub = df[df["regiao"] == reg]
-        ult3 = sub[sub["mes"].isin(meses[-3:])]["valor"].sum()
-        ant3 = sub[sub["mes"].isin(meses[-6:-3])]["valor"].sum()
-        out[reg] = 100.0 * (ult3 / ant3 - 1.0)
-    return out
+
+    def variacao(sub):
+        return 100.0 * (sub["mes"].isin(meses[-3:]).sum() / sub["mes"].isin(meses[-6:-3]).sum() - 1.0)
+
+    return {reg: variacao(df[df["regiao"] == reg]) for reg in df["regiao"].unique()}, variacao(df)
 
 
 def conferir(aberto_em):
@@ -39,14 +43,14 @@ def conferir(aberto_em):
         return r
     tab = sql("SELECT regiao, variacao_pct FROM %s" % RES)
     do_aluno = {x.regiao: float(x.variacao_pct) for x in tab.itertuples()}
-    ref = _ref()
+    ref, geral = _ref()
     if set(do_aluno) != set(ref):
         r.append((False, "a tabela precisa de uma linha por região (não um 'geral' só): %s" % ", ".join(sorted(ref))))
         return r
     erradas = [g for g in ref if abs(do_aluno[g] - ref[g]) > 0.5]
-    r.append((not erradas, "a variação de cada região bate com os dados"
-              if not erradas else "a variação de %s não bate" % ", ".join(erradas)))
+    r.append((not erradas, "a variação do número de pedidos de cada região bate com os dados"
+              if not erradas else "a variação de %s não bate com o número de pedidos" % ", ".join(erradas)))
     if not erradas:
         sul = do_aluno.get("Sul", 0.0)
-        r.append((sul < -10.0, "a quebra revela a queda do Sul (%.1f%%), que a média geral escondia" % sul))
+        r.append((sul < -10.0, "a quebra revela a queda de pedidos do Sul (%.1f%%), que o total (%.1f%%) escondia" % (sul, geral)))
     return r
