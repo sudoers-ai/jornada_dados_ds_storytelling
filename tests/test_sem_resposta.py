@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 O que o aluno recebe nao diz quais afirmacoes da etapa 5 foram inventadas (nem o
-valor certo delas), o codigo nao guarda essa lista escrita, o exemplo do roteiro 4 nao e a resposta, e a ultima linha de
-uma etapa reprovada e o que falta. Roda
+valor certo delas), o codigo nao guarda essa lista escrita, nem os defeitos da
+etapa 1, as palavras da etapa 3 e a regiao da etapa 6, o exemplo do roteiro 4 nao
+e a resposta, e a ultima linha de uma etapa reprovada e o que falta. Roda
 sem Docker (a conferencia e testada com vizinhos de mentira).
 
     python tests/test_sem_resposta.py   (ou pytest)
@@ -66,11 +67,21 @@ def carregar_trilha():
     return trilha
 
 
+def opcoes_dos_dados():
+    """REGIOES, CANAIS e CATEGORIAS de liga/dados.py, sem importar (pede pandas)."""
+    listas = {}
+    for no in ast.parse(ler("liga", "dados.py")).body:
+        if isinstance(no, ast.Assign) and getattr(no.targets[0], "id", "") in ("REGIOES", "CANAIS", "CATEGORIAS"):
+            listas[no.targets[0].id] = ast.literal_eval(no.value)
+    return listas
+
+
 def carregar_referencia():
-    """liga/referencia.py sem numpy nem pandas: so o que ele guarda e a lista."""
+    """liga/referencia.py sem numpy nem pandas: so o que ele guarda, sem as contas."""
     falsos = {"numpy": types.ModuleType("numpy"), "liga": types.ModuleType("liga"),
               "liga.dados": types.ModuleType("liga.dados")}
     falsos["liga.dados"].pedidos = None
+    falsos["liga.dados"].__dict__.update(opcoes_dos_dados())
     antes = {nome: sys.modules.get(nome) for nome in falsos}
     sys.modules.update(falsos)
     try:
@@ -137,6 +148,102 @@ def test_a_conferencia_da_etapa_5_conta_e_nao_nomeia():
         linhas = trilha._etapa5({"erradas": erradas}, ref)
         assert linhas == [(False, "as afirmações inventadas ainda não estão certas: " + detalhe)], linhas
     assert all(ok for ok, _ in trilha._etapa5({"erradas": dict(ref)}, ref))
+
+
+GRAFICOS = ("g1", "g2", "g3", "g4", "g5")
+PALAVRAS = {"regiao_em_alerta": "REGIOES", "canal_em_alta": "CANAIS", "categoria_lider": "CATEGORIAS"}
+ESCOLHAS = tuple(PALAVRAS) + ("recomendacao_regiao",)
+
+
+def test_o_codigo_nao_escreve_as_escolhas():
+    """Nenhum defeito junto do seu grafico, nenhuma palavra ou regiao escrita."""
+    codigos = set(carregar_referencia().CODIGOS_DEFEITO)
+    palavras = {o for lista in opcoes_dos_dados().values() for o in lista}
+
+    def escrita(chave, valor):
+        if not (isinstance(valor, ast.Constant) and isinstance(valor.value, str)):
+            return False
+        return (chave in ESCOLHAS and valor.value in palavras) or (chave in GRAFICOS and valor.value in codigos)
+
+    achados = []
+    for arq in arquivos((".py",), (".git", "__pycache__", "saida", "tests", "respostas", "chamados")):
+        for no in ast.walk(ast.parse(ler(arq))):
+            pares = []
+            if isinstance(no, ast.Dict):
+                pares = [(k.value, v) for k, v in zip(no.keys, no.values) if isinstance(k, ast.Constant)]
+            elif isinstance(no, ast.Assign):
+                for alvo in no.targets:
+                    if isinstance(alvo, ast.Name):
+                        pares.append((alvo.id, no.value))
+                    elif isinstance(alvo, ast.Subscript) and isinstance(alvo.slice, ast.Constant):
+                        pares.append((alvo.slice.value, no.value))
+            elif isinstance(no, ast.keyword):
+                pares = [(no.arg, no.value)]
+            if any(escrita(chave, valor) for chave, valor in pares):
+                achados.append("%s:%d" % (arq, getattr(no, "lineno", 0)))
+    assert not achados, "resposta escrita em " + ", ".join(achados)
+
+
+def test_o_catalogo_de_defeitos_nao_segue_a_ordem_dos_graficos():
+    codigos = list(carregar_referencia().CODIGOS_DEFEITO)
+    assert codigos == sorted(codigos), "o catalogo de defeitos tem de estar em ordem alfabetica"
+
+
+def referencia_sem_contas():
+    """liga/referencia.py com as contas de mentira, para chamar etapa1, 3 e 6."""
+    referencia = carregar_referencia()
+    assert hasattr(referencia, "etapa1_defeitos"), "as escolhas tem de vir do resumo"
+    referencia._receita_regiao = lambda df: {"Sudeste": 2.0, "Norte": 1.0}
+    referencia._share_categoria = lambda df, categoria: 1.0
+    referencia._share_regiao = lambda df, regiao: 1.0
+    referencia._queda_sul_pct = lambda df: 1.0
+    referencia._crescimento_receita_pct = lambda df: 1.0
+    return referencia
+
+
+def test_as_escolhas_vem_do_resumo():
+    referencia = referencia_sem_contas()
+    opcoes = opcoes_dos_dados()
+    defeitos = referencia.etapa1(None)["defeitos"]
+    assert tuple(defeitos) == GRAFICOS and set(defeitos.values()) <= set(referencia.CODIGOS_DEFEITO)
+    painel = referencia.etapa3(None)
+    for chave, lista in PALAVRAS.items():
+        assert painel[chave] in opcoes[lista], "%s fora das opcoes" % chave
+    assert referencia.etapa6(None)["recomendacao_regiao"] in opcoes["REGIOES"]
+    for chave in GRAFICOS + ESCOLHAS:
+        certo, referencia._RESUMOS[chave] = referencia._RESUMOS[chave], "0" * 64
+        try:
+            for n in (1, 3, 6):
+                getattr(referencia, "etapa%d" % n)(None)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("o resumo de %s nao e usado" % chave)
+        referencia._RESUMOS[chave] = certo
+
+
+def test_a_conferencia_aceita_uma_opcao_por_escolha():
+    """Uma so das opcoes passa, com maiusculas e espacos a mais; as outras nao."""
+    referencia, trilha, opcoes = referencia_sem_contas(), carregar_trilha(), opcoes_dos_dados()
+    ref = {n: getattr(referencia, "etapa%d" % n)(None) for n in (1, 3, 6)}
+
+    def variacoes(opcao):
+        return (opcao, opcao.upper(), opcao.lower(), "  %s\n" % opcao.title())
+
+    def uma_so(nome, lista, passa):
+        aceitas = [o for o in lista if passa(o)]
+        assert len(aceitas) == 1, "%s: %d opcoes aceitas" % (nome, len(aceitas))
+        assert all(passa(v) for v in variacoes(aceitas[0])), "%s: recusou outra grafia" % nome
+        assert not passa(aceitas[0] + "x"), "%s: aceitou texto a mais" % nome
+
+    for i, g in enumerate(GRAFICOS):
+        uma_so(g, referencia.CODIGOS_DEFEITO,
+               lambda o: trilha._etapa1({"defeitos": {g: o}}, ref[1])[2 * i][0])
+    for i, (chave, lista) in enumerate(PALAVRAS.items()):
+        uma_so(chave, opcoes[lista], lambda o: trilha._etapa3({chave: o}, ref[3])[i][0])
+    trilha.APRESENTACAO = os.path.join(RAIZ, "apresentacao", "apresentacao.md")
+    uma_so("recomendacao_regiao", opcoes["REGIOES"],
+           lambda o: trilha._etapa6({"recomendacao_regiao": o}, ref[6])[1][0])
 
 
 def test_exemplo_do_roteiro_4_fica_longe_das_respostas():
