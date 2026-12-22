@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 A fonte unica dos numeros certos: tudo e calculado a partir dos dados, nunca
-escrito a mao. A conferencia (liga/trilha.py) e o gabarito (liga/gabarito.py)
-usam estas contas. Troque o dado, e os numeros certos mudam junto.
+escrito a mao. A conferencia (liga/trilha.py)
+usa estas contas. Troque o dado, e os numeros certos mudam junto.
 
 A conferencia confere os NUMEROS. A apresentacao - a narrativa, a escolha do
 grafico - nao sai daqui: ela vai para o Cogno, que pede a validacao do professor.

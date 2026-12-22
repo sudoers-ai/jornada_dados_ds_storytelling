@@ -1,6 +1,6 @@
 # Prova publica do curso (servidores gratuitos do GitHub, repositorio publico).
 # testar-sem-solucao: etapas e chamados reprovam sem nada feito + testar-docs.
-# Nao imprime solucao, gabarito nem saida de consulta: so nome do item e
+# Nao imprime solucao nem saida de consulta: so nome do item e
 # aprovado/reprovado. As solucoes privadas rodam no repositorio de provas.
 name: provas
 

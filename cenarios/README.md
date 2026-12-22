@@ -25,7 +25,7 @@ resolve produzindo o número honesto, e não "um gráfico bonito".
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` (da trilha) e o `make carregar` não fecham chamado.
+* **Nenhum atalho resolve.** O `make carregar` não fecha chamado.
 * **Só vale com o chamado aberto:** o `conferir` recebe a hora em que o chamado abriu.
 * **A conferência refaz a conta** a partir de `public.pedidos`, e o `dados_intactos()` recusa se
   alguém mexeu nos pedidos (o chamado se resolve na análise, não nos dados).

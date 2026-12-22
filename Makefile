@@ -39,7 +39,7 @@ LIGA_CMD_CONFERIR  := $(DC) exec -T postgres psql -v ON_ERROR_STOP=1 -tAqX -U su
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter psql conferir progresso gabarito testar-trilha testar-docs \
+        jupyter psql conferir progresso testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios \
         testar-sem-solucao testar-com-solucao restaurar-momento
 
@@ -113,13 +113,8 @@ progresso:   ## o seu placar: o que ja esta conferido na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## travou? faz as contas e preenche a resposta da etapa (make gabarito e=4)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 # -------------------------------------------------------------- manutencao
-testar-trilha: ## (manutencao) confere a trilha: vermelha sem resposta, verde com o gabarito
+testar-trilha: ## (manutencao) confere a trilha: vermelha sem resposta
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_trilha.py $(args)
 
@@ -165,6 +160,7 @@ testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta: soluco
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py --com-solucao
 	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
 
