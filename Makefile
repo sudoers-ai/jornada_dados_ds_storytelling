@@ -35,7 +35,7 @@ LIGA_SERVICO_BANCO := postgres
 LIGA_VOLUME_BANCO  := pgdata
 LIGA_DB_USER       := sudoers
 LIGA_DB_NAME       := liga_sudoers
-LIGA_CMD_CONFERIR  := $(DC) exec -T postgres psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM public.pedidos)=2091 AND round((SELECT sum(valor) FROM public.pedidos),2)=1087586.19 THEN 1 ELSE 0 END)"
+LIGA_CMD_CONFERIR  := $(DC) exec -T postgres psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM public.pedidos)=2091 AND round((SELECT sum(valor) FROM public.pedidos),2)=1087586.19 THEN 1 ELSE 0 END)" >/dev/null
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
