@@ -1,5 +1,6 @@
 # Liga Sudoers — Storytelling com Dados & Analytics Executivo
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A análise certa que não convenceu».** Você transforma a análise certa em decisão: o gráfico que não engana, a mensagem clara e a incerteza dita em voz alta.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_storytelling) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**.
 > Ambiente 100% Docker. Você não instala Python, pandas nem nada na sua máquina.
