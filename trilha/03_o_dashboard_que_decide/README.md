@@ -23,7 +23,7 @@ Um painel com 20 números não ajuda ninguém a decidir. Um bom painel começa p
 
 ## ▶️ Passo a passo
 
-1. O caso: a diretoria vai **reforçar um canal** e **vigiar a região em risco**. O painel precisa responder: qual região está em alerta? qual canal está em alta? qual categoria lidera? e quanto a maior região pesa na receita?
+1. O caso: a diretoria vai **reforçar um canal** e **vigiar a região em risco**. O painel precisa responder: qual região está em alerta (a que perdeu pedidos no último trimestre)? qual canal está em alta? qual categoria lidera? e quanto a maior região pesa na receita?
 2. Descubra cada resposta nos dados.
 3. Monte o painel no JupyterLab (a escolha dos gráficos é sua) e registre as respostas numéricas/categóricas em `respostas/etapa3.py`.
 

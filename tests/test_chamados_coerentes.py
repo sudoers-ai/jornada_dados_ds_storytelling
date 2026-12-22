@@ -82,6 +82,18 @@ def test_s2_a_historia_do_chamado_existe_nos_dados():
     assert min(por_regiao.values()) >= 0, "as outras regioes deveriam segurar o total"
 
 
+def test_etapas_3_e_6_a_regiao_em_alerta_e_a_que_perdeu_pedidos():
+    """O criterio do roteiro leva a uma regiao so, e e a que a conferencia aceita."""
+    from liga import referencia, trilha
+    perderam = [r for r, v in cenario("s2")._ref()[0].items() if v < 0]
+    assert len(perderam) == 1, "o criterio do roteiro nao aponta uma regiao so"
+    ref = referencia.etapa3(_pedidos())
+    for regiao in _pedidos()["regiao"].unique():
+        aceita = trilha._etapa3(dict(ref, regiao_em_alerta=regiao), ref)[0][0]
+        assert aceita == (regiao == perderam[0]), "a conferencia da etapa 3 nao segue o criterio do roteiro"
+    assert referencia.etapa6(_pedidos())["recomendacao_regiao"] == perderam[0], "a etapa 6 nao segue o criterio"
+
+
 def test_s2_a_conferencia_mede_o_que_o_chamado_pede():
     assert "número de pedidos" in chamado("s2").split("resolvido quando")[1], "o criterio nao diz a medida"
     linhas = conferir("s2", "chamados.tendencia_regiao", list(cenario("s2")._ref()[0].items()),
