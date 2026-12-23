@@ -122,6 +122,7 @@ testar-docs: ## (prova) coerencia dos .md e dos chamados, e sentinela da familia
 	@python3 tests/conferir_docs.py
 	@$(DC) run --rm --no-deps -T jupyter python tests/test_chamados_coerentes.py
 	@python3 checar_familia.py .
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 	@python3 tests/test_sem_resposta.py
 
