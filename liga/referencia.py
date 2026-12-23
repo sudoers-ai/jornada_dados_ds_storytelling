@@ -1,29 +1,73 @@
 # -*- coding: utf-8 -*-
 """
 A fonte unica dos numeros certos: tudo e calculado a partir dos dados, nunca
-escrito a mao. A conferencia (liga/trilha.py) e o gabarito (liga/gabarito.py)
-usam estas contas. Troque o dado, e os numeros certos mudam junto.
+escrito a mao. A conferencia (liga/trilha.py)
+usa estas contas. Troque o dado, e os numeros certos mudam junto.
 
 A conferencia confere os NUMEROS. A apresentacao - a narrativa, a escolha do
 grafico - nao sai daqui: ela vai para o Cogno, que pede a validacao do professor.
 """
+import hashlib
+import itertools
 import math
 
 import numpy as np
 
-from liga.dados import pedidos
+from liga.dados import CANAIS, CATEGORIAS, REGIOES, pedidos
 
 # ---- o catalogo de defeitos de grafico (etapa 1) -------------------------
 # Cada grafico ruim tem UM defeito principal. Os codigos sao estes:
+# em ordem alfabetica, para a ordem nao dizer nada sobre os graficos
 CODIGOS_DEFEITO = {
     "eixo_truncado":  "o eixo não começa no zero e exagera a diferença",
-    "grandeza_errada": "mostra contagem onde o que decide é o valor (ou o contrário)",
-    "tipo_errado":    "o tipo de gráfico não serve para a pergunta (ex.: pizza para evolução no tempo)",
-    "muitas_fatias":  "fatias demais: ninguém compara 15 pedaços de pizza",
     "escala_dupla":   "duas grandezas no mesmo eixo, com cores que confundem",
+    "grandeza_errada": "mostra contagem onde o que decide é o valor (ou o contrário)",
+    "muitas_fatias":  "fatias demais: ninguém compara 15 pedaços de pizza",
+    "tipo_errado":    "o tipo de gráfico não serve para a pergunta (ex.: pizza para evolução no tempo)",
 }
-DEFEITOS = {"g1": "eixo_truncado", "g2": "grandeza_errada", "g3": "tipo_errado",
-            "g4": "muitas_fatias", "g5": "escala_dupla"}
+
+# ---- as respostas que sao uma escolha entre poucas opcoes ----------------
+# o defeito de cada grafico (etapa 1), as palavras da etapa 3 e a regiao da
+# etapa 6 nao ficam escritos: so um resumo com sal de cada uma
+_SAL_ESCOLHA = "ds_storytelling/escolha"
+_RESUMOS = {
+    "g1": "97d2cce722090f2d5a64f2356bb7cbeebf15f9d1dba51b2cec23b4555fd45cec",
+    "g2": "4a24d0b3e02258ed08421c7d11a689353a3bd92cb659248e12ff2915b2e8898c",
+    "g3": "dacb18ebdc4a88562de155dfd062a61c60a860dba658c8f4d5370f40df0210fe",
+    "g4": "3b5105d34a2cb70aa28f34fc0c1becda7adad3543a820841b4f5053777d17700",
+    "g5": "bba35455695e5f1e28fac91bf3c8a0b36f16373c5ef2a0a329347285d26083f1",
+    "regiao_em_alerta": "971f0aa81ada8abbe1e79099b4871598f87d38ea98af536d6dbe3887a08b4640",
+    "canal_em_alta": "299f64bc742c84f41ef5c2192dc625484497550bedff3afab4445407c20a6d7d",
+    "categoria_lider": "32c86852d14c6052d130e0d871dc59f2fb085867fc5c858313e2fabdc312a84b",
+    "recomendacao_regiao": "02ff12ee1f7054919ebdd7e09a61a3311e4601da8b88246bb9307a31a4dd3cca",
+}
+
+
+def _resumo_escolha(chave, opcao):
+    return hashlib.sha256(("%s/%s:%s" % (_SAL_ESCOLHA, chave, opcao)).encode("utf-8")).hexdigest()
+
+
+def _escolha(chave, opcoes):
+    for opcao in opcoes:
+        if _resumo_escolha(chave, opcao) == _RESUMOS[chave]:
+            return opcao
+    raise RuntimeError("o resumo de %s não corresponde a nenhuma opção" % chave)
+
+
+def etapa1_defeitos():
+    return {g: _escolha(g, CODIGOS_DEFEITO) for g in ("g1", "g2", "g3", "g4", "g5")}
+
+
+def etapa3_palavras():
+    return {
+        "regiao_em_alerta": _escolha("regiao_em_alerta", REGIOES),
+        "canal_em_alta": _escolha("canal_em_alta", CANAIS),
+        "categoria_lider": _escolha("categoria_lider", CATEGORIAS),
+    }
+
+
+def etapa6_regiao():
+    return _escolha("recomendacao_regiao", REGIOES)
 
 
 def _meses(df):
@@ -84,7 +128,7 @@ def _ic95(valores):
 # ---- as respostas certas de cada etapa -----------------------------------
 def etapa1(df):
     return {
-        "defeitos": dict(DEFEITOS),
+        "defeitos": etapa1_defeitos(),
         "numeros": {
             "g1": _receita_regiao(df)["Sudeste"] / _receita_regiao(df)["Norte"],
             "g2": _share_categoria(df, "Brindes"),
@@ -105,9 +149,7 @@ def etapa2(df):
 
 def etapa3(df):
     return {
-        "regiao_em_alerta": "Sul",
-        "canal_em_alta": "app",
-        "categoria_lider": "Notebooks",
+        **etapa3_palavras(),
         "participacao_lider_pct": _share_regiao(df, "Sudeste"),
     }
 
@@ -134,13 +176,27 @@ def etapa5(df):
     }
 
 
-# as afirmacoes que o rascunho da IA ERROU (o resto esta certo)
-ETAPA5_ERRADAS = {"c3", "c5"}
+# quais o rascunho da IA errou nao fica escrito: so um resumo com sal da lista
+AFIRMACOES = ("c1", "c2", "c3", "c4", "c5", "c6")
+_SAL = "ds_storytelling/etapa5"
+_RESUMO_ERRADAS = "e374d33b8a0a20b76a2a9b4888749538c14b1ab1bb2fa049253dbba7d2928381"
+
+
+def _resumo(chaves):
+    return hashlib.sha256((_SAL + ",".join(sorted(chaves))).encode("utf-8")).hexdigest()
+
+
+def etapa5_erradas():
+    for quantas in range(len(AFIRMACOES) + 1):
+        for chaves in itertools.combinations(AFIRMACOES, quantas):
+            if _resumo(chaves) == _RESUMO_ERRADAS:
+                return set(chaves)
+    raise RuntimeError("o resumo das afirmações da etapa 5 não corresponde a nenhuma lista")
 
 
 def etapa6(df):
     return {
-        "recomendacao_regiao": "Sul",
+        "recomendacao_regiao": etapa6_regiao(),
         "numero_de_apoio": _queda_sul_pct(df),
     }
 

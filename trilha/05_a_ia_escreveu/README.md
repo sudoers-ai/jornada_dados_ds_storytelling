@@ -33,7 +33,7 @@ A IA ajuda a rascunhar, mas às vezes inventa número. Quem assina a apresentaç
 
 Preencha o dicionário `erradas` em `respostas/etapa5.py` (só as afirmações inventadas).
 
-Travou num número? `make gabarito e=5` faz a conta e preenche a resposta (a narrativa continua sua).
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Perguntas frequentes» do curso, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ A prova
 
@@ -42,9 +42,8 @@ make conferir e=5
 ```
 
 ```text
-  ✅ você marcou exatamente as afirmações inventadas (c3, c5)
-  ✅ c3: o valor certo bate com os dados
-  ✅ c5: o valor certo bate com os dados
+  ✅ você marcou exatamente as afirmações inventadas (...)
+  ✅ ...: o valor certo bate com os dados
 
 ✅ Etapa 5 conferida.
 ```

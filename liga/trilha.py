@@ -144,15 +144,16 @@ def _etapa5(r, ref):
     if not isinstance(erradas, dict):
         return [(False, "preencha o dicionário 'erradas' em respostas/etapa5.py")]
     marcadas = {k for k in erradas}
-    certas = referencia.ETAPA5_ERRADAS
+    certas = referencia.etapa5_erradas()
     if marcadas != certas:
         faltam = certas - marcadas
         sobram = marcadas - certas
         detalhe = []
         if faltam:
-            detalhe.append("falta marcar %s" % ", ".join(sorted(faltam)))
+            detalhe.append("falta marcar %d" % len(faltam))
         if sobram:
-            detalhe.append("marcou de errado %s (essas estão certas no texto)" % ", ".join(sorted(sobram)))
+            detalhe.append("marcou de errado %d (%s no texto)"
+                           % (len(sobram), "essa está certa" if len(sobram) == 1 else "essas estão certas"))
         linhas.append((False, "as afirmações inventadas ainda não estão certas: %s" % "; ".join(detalhe)))
         return linhas
     linhas.append((True, "você marcou exatamente as afirmações inventadas (%s)" % ", ".join(sorted(certas))))
@@ -209,9 +210,13 @@ def conferir(n, estados=None):
         print("  %s %s" % (V + "✅" + F if ok else R + "❌" + F, texto))
     print()
     if pend:
-        print("%s❌ Ainda não: %s%s" % (R, pend[0], F))
         if n:
-            print("   %sTravou? make gabarito e=%d faz as contas e preenche a resposta.%s" % (C, n, F))
+            print("   %s🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo "
+                  "resolve. Leia o «Perguntas frequentes» do curso, rode make conferir e=%d para ver o que falta e peça "
+                  "ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado "
+                  "ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde "
+                  "com uma dica enigmática, nunca com a resposta pronta.%s" % (C, n, F))
+        print("%s❌ Ainda não: %s%s" % (R, pend[0], F))
         return 1
     print("%s✅ Etapa %d conferida.%s" % (V, n, F))
     if n == 6:

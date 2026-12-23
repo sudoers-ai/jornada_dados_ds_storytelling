@@ -10,7 +10,7 @@
 
 ## 🎯 Por que esta etapa existe
 
-Um número sozinho esconde o risco. "Ticket médio R$ 520" soa certo; "R$ 520, entre R$ 480 e R$ 560" conta a verdade. E com menos dados a faixa é mais larga.
+Um número sozinho esconde o risco. "Ticket médio R$ 900" soa certo; "R$ 900, entre R$ 850 e R$ 950" conta a verdade. E com menos dados a faixa é mais larga.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
@@ -32,7 +32,7 @@ Um número sozinho esconde o risco. "Ticket médio R$ 520" soa certo; "R$ 520, e
 
 Preencha as seis estimativas em `respostas/etapa4.py`.
 
-Travou num número? `make gabarito e=4` faz a conta e preenche a resposta (a narrativa continua sua).
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Perguntas frequentes» do curso, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ A prova
 

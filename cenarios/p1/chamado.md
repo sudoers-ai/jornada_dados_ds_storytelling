@@ -5,9 +5,16 @@
 > O painel que recebo tem **vinte indicadores** e, sinceramente, não decido nada
 > com ele. A decisão desta semana é uma só: **em que região acender o alerta e
 > qual canal reforçar**. Me entregue um painel enxuto — só os indicadores que
-> respondem a isso — e com os números certos. O script é o `chamados/p1.py`.
+> respondem a isso — e com os números certos. Mantenha também a fatia de
+> **Notebooks**: é a categoria que mais pesa na nossa receita, e preciso dela à
+> vista para escolher o que o canal vai oferecer. O script é o `chamados/p1.py`.
 
-**Está resolvido quando:** `chamados.painel` tem **no máximo 6 indicadores**, inclui os quatro que respondem à decisão e todos batem com os dados.
+**Está resolvido quando:** `chamados.painel` tem **no máximo 6 indicadores** e, entre eles, estes quatro, com estes nomes e batendo com os dados (todos em %):
+
+- `queda_sul_pct`: quanto a receita do Sul caiu nos 3 últimos meses, ante os 3 anteriores. Queda é número positivo: se caiu 10%, o valor é 10.
+- `app_share_2026_pct`: a fatia do app na receita de 2026.
+- `participacao_sudeste_pct`: a fatia do Sudeste na receita do período todo.
+- `notebooks_share_pct`: a fatia de Notebooks na receita do período todo.
 
 ## Como resolver
 

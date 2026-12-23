@@ -7,7 +7,8 @@ Confere se a documentacao diz a MESMA coisa que o repositorio. Roda sem Docker:
   1. todo link relativo e ancora interna citados nos .md existem;
   2. todo 'make <alvo>' citado existe no Makefile, e todo e=N e uma etapa (0 a 6);
   3. todo arquivo 'pasta/arquivo.ext' citado em codigo no texto existe;
-  4. cada chamado em cenarios/ tem os arquivos que o motor espera.
+  4. cada chamado em cenarios/ tem os arquivos que o motor espera;
+  5. nenhum arquivo nem alvo do Makefile de gabarito (ele fica so no privado).
 Links http(s) e mailto nao sao abertos (so citados).
 """
 import os
@@ -97,6 +98,36 @@ for c in ORDEM:
     t = ler(os.path.join("cenarios", c, "chamado.md"))
     if not t.startswith("# ") or not re.search(r"^\*\*De:\*\*", t, re.M):
         erros.append("cenarios/%s/chamado.md sem titulo ou sem **De:**" % c)
+
+# gabarito: a resposta das etapas fica so no repositorio privado ------------
+for raiz, pastas, nomes in os.walk(RAIZ):
+    pastas[:] = [p for p in pastas if p not in (".git", "saida", "__pycache__", ".ipynb_checkpoints")]
+    for n in pastas + nomes:
+        if n.lower().startswith("gabarito"):
+            erros.append("%s: gabarito no repositorio publico (ele fica so no privado)"
+                         % os.path.relpath(os.path.join(raiz, n), RAIZ))
+for mk in ("Makefile", "liga.mk"):
+    if os.path.exists(os.path.join(RAIZ, mk)):
+        with open(os.path.join(RAIZ, mk), encoding="utf-8") as fh:
+            if re.search(r"^gabarito[a-zA-Z0-9_-]*:", fh.read(), re.M):
+                erros.append("%s: o alvo make gabarito voltou (o gabarito fica so no privado)" % mk)
+
+# quem travou e mandado a uma secao de ajuda que existe ---------------------
+_titulos, _citados = set(), []
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas if p not in {".git", "__pycache__", "saida", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        if not _n.endswith((".md", ".py", ".sh")) or _n == "conferir_docs.py":
+            continue
+        with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+            _txt = _fh.read()
+        if _n.endswith(".md"):
+            _titulos.update(re.sub(r"^\W+", "", t).strip() for t in re.findall(r"^#+[ \t]+(.+)$", _txt, re.M))
+        for _s in re.findall(r"Leia\s+o\s+«([^»]+)»\s+d[ao]\s+(?:etapa|curso),", _txt):
+            _citados.append((os.path.relpath(os.path.join(_raiz, _n), RAIZ), _s))
+for _arq, _s in _citados:
+    if _s not in _titulos:
+        erros.append("%s: manda ler o «%s», e nenhuma secao tem esse titulo" % (_arq, _s))
 
 print("links: %d   comandos make: %d   etapas: %d   chamados: %d" % (n_links, n_make, len(etapas), n_cen))
 for e in erros:

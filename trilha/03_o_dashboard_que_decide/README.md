@@ -23,7 +23,7 @@ Um painel com 20 números não ajuda ninguém a decidir. Um bom painel começa p
 
 ## ▶️ Passo a passo
 
-1. O caso: a diretoria vai **reforçar um canal** e **vigiar a região em risco**. O painel precisa responder: qual região está em alerta? qual canal está em alta? qual categoria lidera? e quanto a maior região pesa na receita?
+1. O caso: a diretoria vai **reforçar um canal** e **vigiar a região em risco**. O painel precisa responder: qual região está em alerta (a que perdeu pedidos no último trimestre)? qual canal está em alta (o que ganhou fatia da receita de 2025 para 2026)? qual categoria lidera a receita? e quanto a maior região pesa na receita dos 24 meses?
 2. Descubra cada resposta nos dados.
 3. Monte o painel no JupyterLab (a escolha dos gráficos é sua) e registre as respostas numéricas/categóricas em `respostas/etapa3.py`.
 
@@ -33,7 +33,7 @@ Um painel com 20 números não ajuda ninguém a decidir. Um bom painel começa p
 
 Preencha `respostas/etapa3.py` com a região em alerta, o canal em alta, a categoria líder e a participação da líder.
 
-Travou num número? `make gabarito e=3` faz a conta e preenche a resposta (a narrativa continua sua).
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Perguntas frequentes» do curso, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ A prova
 

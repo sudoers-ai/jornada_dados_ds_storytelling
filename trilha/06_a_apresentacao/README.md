@@ -23,7 +23,7 @@ Tudo converge aqui: uma recomendação sustentada por dados, com a incerteza dit
 ## ▶️ Passo a passo
 
 1. Escreva `apresentacao/apresentacao.md` com as quatro seções: **## Contexto**, **## Conflito**, **## Recomendação**, **## Incerteza**.
-2. Baseie a recomendação na região em risco e no número que a sustenta.
+2. Baseie a recomendação na região em risco e no número que a sustenta. A região em risco é a que **perdeu pedidos** no último trimestre; o número de apoio é a queda da **receita** dela, em % (o mesmo da etapa 2). Cuidado com o resto da história: na receita, quase todas as regiões caíram junto. Não escreva que as outras ficaram estáveis.
 3. Registre em `respostas/etapa6.py` a região da recomendação e o número de apoio.
 4. Entregue a apresentação ao Cogno: ele pede ao professor a validação manual da narrativa e da escolha dos gráficos.
 
@@ -33,7 +33,7 @@ Tudo converge aqui: uma recomendação sustentada por dados, com a incerteza dit
 
 Escreva `apresentacao/apresentacao.md` e preencha `respostas/etapa6.py`.
 
-Travou num número? `make gabarito e=6` faz a conta e preenche a resposta (a narrativa continua sua).
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Perguntas frequentes» do curso, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ A prova
 

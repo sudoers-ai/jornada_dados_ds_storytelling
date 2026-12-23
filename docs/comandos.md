@@ -10,7 +10,6 @@ Cada `make` é um atalho para comandos `docker`. Você não precisa decorar nada
 | `make subir` | sobe o banco e o JupyterLab e carrega os dados na primeira vez |
 | `make status` | onde eu parei? os serviços e o resumo de cada etapa |
 | `make conferir e=N` | confere a etapa N (0 a 6), item por item |
-| `make gabarito e=N` | faz as contas e preenche a resposta da etapa (quando você travar) |
 | `make progresso` | o seu placar na trilha |
 | `make carregar` | recarrega os dados (`args=--limpar` apaga e recarrega) |
 | `make psql` | abre o banco no terminal (saia com `\q`) |

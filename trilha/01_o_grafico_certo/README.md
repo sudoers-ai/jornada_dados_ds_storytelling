@@ -26,7 +26,7 @@ Um gráfico pode estar tecnicamente correto e ainda assim enganar: eixo cortado,
 
 1. Rode `make rodar f=exemplos/graficos_ruins.py`. Ele salva cinco gráficos (`g1.png` a `g5.png`) em `saida/`, feitos a partir dos dados de vendas.
 2. Abra cada um e pergunte: o que ele faz você pensar? E o que os dados **de verdade** dizem? (Use `make psql` ou o notebook `00_comece_aqui`.)
-3. Para cada gráfico, escolha o **defeito principal** entre: `eixo_truncado`, `grandeza_errada`, `tipo_errado`, `muitas_fatias`, `escala_dupla`.
+3. Para cada gráfico, escolha o **defeito principal** entre: `eixo_truncado`, `escala_dupla`, `grandeza_errada`, `muitas_fatias`, `tipo_errado`.
 4. Para cada gráfico, calcule o **número honesto** pedido no comentário de `respostas/etapa1.py`.
 
 > A conferência confere os **números**. A narrativa e a escolha do gráfico vão para o Cogno, que pede ao professor a validação manual.
@@ -35,7 +35,7 @@ Um gráfico pode estar tecnicamente correto e ainda assim enganar: eixo cortado,
 
 Preencha `defeitos` e `numeros` em `respostas/etapa1.py`.
 
-Travou num número? `make gabarito e=1` faz a conta e preenche a resposta (a narrativa continua sua).
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Perguntas frequentes» do curso, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ A prova
 
